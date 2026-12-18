@@ -19,7 +19,7 @@ O produto está **funcional e bem testado em ambiente local**, mas **não está 
 | # | Pendência | Responsável | Impacto |
 |---|---|---|---|
 | 1 | **Identidade visual** não comparada com o Agent Studio original (pasta de referência vazia; produção não pode ser tocada) | Design/Emmanuel | Aprovação de marca |
-| 2 | **IA generativa real não validada**: sem modelo de texto no Ollama local e sem chaves de Claude/OpenAI/Gemini (não usadas por não haver autorização de custo). Análise, abordagens, pesquisa em linguagem natural e radar de concorrentes só foram validados com provedor simulado + regras | Emmanuel (autorizar provedor/chave) | Funcionalidade central de IA |
+| 2 | **IA: funciona localmente, falta decidir qualidade/provedor.** O Ollama local (`qwen3:8b`) gerou análise e abordagem reais (lentas: 1–2,5 min; qualidade genérica, hipóteses sem evidência vinculada). Claude/OpenAI/Gemini não foram testados (sem chave/autorização de custo). Pesquisa em linguagem natural e radar de concorrentes ainda não foram exercitados com modelo real | Emmanuel (provedor/custo) + ajuste de prompts | Qualidade e velocidade da IA |
 | 3 | **Fontes de dados pagas bloqueadas**: Google Places, Apollo, Lusha, MailerFind. Hoje a descoberta usa BrasilAPI (CNPJ) e OpenStreetMap (baixa cobertura de contatos) | Emmanuel (contratos) | Qualidade/volume de leads |
 | 4 | **Calendários externos** (Google Calendar, Microsoft 365) sem credenciais OAuth; agenda interna funciona | TI Walletz | Sincronização de reuniões |
 | 5 | **SMTP** não configurado — recuperação de acesso por e-mail inoperante em produção | TI Walletz | Acesso de usuários |

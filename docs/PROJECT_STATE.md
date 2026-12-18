@@ -30,6 +30,6 @@ Empresas/usuários de teste criados pelos testes (`@e2e.walletz.test`, `@perf.wa
 
 1. Emmanuel decide: push da branch para `leads-ia` e abertura de PR (sem merge).
 2. Fornecer referência oficial do Agent Studio e comparar identidade.
-3. Autorizar (ou não) um provedor de IA e testar a análise real.
+3. Decidir o provedor de IA (Ollama local funciona, porém lento e genérico) e calibrar prompts.
 4. Provisionar homologação externa + SMTP; repetir a suíte.
 5. Jurídico/DPO sobre LGPD.

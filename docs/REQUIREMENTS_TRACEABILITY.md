@@ -8,7 +8,7 @@ Legenda: ✅ implementado e testado · ⚠️ implementado com ressalva · ⛔ n
 |---|---|---|---|---|
 | 1 | Visão geral | ✅ | `reports.spec.ts` (CT081/CT087), E2E jornada 1, `visao-geral__*.png` | 19 cartões calculados no banco; cada card leva aos registros |
 | 2 | Encontrar empresas | ✅ | CT009–CT030 (API + E2E) | Fontes reais: BrasilAPI e OSM; Google Places/Apollo/Lusha bloqueados |
-| 3 | Pesquisa inteligente com IA | ⚠️ | CT048, `06-modules-complementares` | Interpretação validada por Zod; **sem modelo generativo real validado** (só provedor simulado nos testes) |
+| 3 | Pesquisa inteligente com IA | ⚠️ | CT048, `06-modules-complementares` | Interpretação validada por Zod; validado com Ollama real apenas em análise e abordagem; a interpretação de pesquisa em si só com provedor simulado nos testes |
 | 4 | Meus leads | ✅ | CT031–CT039, CT049–CT055 | |
 | 5 | Listas | ✅ | CT034–CT036 | |
 | 6 | Radar de concorrentes | ⚠️ | `06-modules-complementares` | Cadastro/remoção/recusas testados; **análise completa depende de IA real** (não validada) |
@@ -37,7 +37,7 @@ Legenda: ✅ implementado e testado · ⚠️ implementado com ressalva · ⛔ n
 | Multitenancy, 7 papéis, isolamento A×B | ✅ | CT088–CT091 |
 | Segurança / LGPD (supressão, logs mascarados, auditoria) | ⚠️ | CT038/CT039/CT062/CT092; pendências jurídicas em LGPD.md |
 | Controle de custo (80%/100%) | ✅ | CT045 |
-| Provedor de IA abstrato, ao menos um funcional | ⚠️ | Adaptador Ollama implementado; **sem modelo generativo testado ponta a ponta** |
+| Provedor de IA abstrato, ao menos um funcional | ⚠️ | Ollama (`qwen3:8b`) validado em análise e abordagem reais; Claude/OpenAI/Gemini não testados |
 | Fila com retentativa e idempotência | ✅ | CT111/CT112 |
 | Backup e restauração | ✅ | CT113/CT114 (contagens idênticas) |
 | 120 cenários (CT001–CT120) | ⚠️ | Todos referenciados por teste automatizado; limitações em TEST_PLAN.md |
