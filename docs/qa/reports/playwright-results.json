@@ -4,7 +4,9 @@
       "C:\\Program Files\\nodejs\\node.exe",
       "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "e2e/01-auth.spec.ts"
+      "e2e/04-security-resilience-journeys.spec.ts",
+      "-g",
+      "CT095"
     ],
     "configFile": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\playwright.config.ts",
     "rootDir": "C:/Users/emman/Desktop/walletz-leads-ai/e2e",
@@ -117,20 +119,20 @@
   },
   "suites": [
     {
-      "title": "01-auth.spec.ts",
-      "file": "01-auth.spec.ts",
+      "title": "04-security-resilience-journeys.spec.ts",
+      "file": "04-security-resilience-journeys.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [],
       "suites": [
         {
-          "title": "Acesso (CT001–CT008)",
-          "file": "01-auth.spec.ts",
-          "line": 4,
+          "title": "Interface (CT095–CT106)",
+          "file": "04-security-resilience-journeys.spec.ts",
+          "line": 116,
           "column": 6,
           "specs": [
             {
-              "title": "CT001 cadastro de empresa pela interface leva aos primeiros passos",
+              "title": "CT095/CT098 navegação completa: todos os menus abrem sem erro e com título",
               "ok": true,
               "tags": [],
               "tests": [
@@ -145,12 +147,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1519,
+                      "duration": 4690,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-18T14:07:31.472Z",
+                      "startTime": "2026-12-18T14:41:15.281Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -158,13 +160,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "791b3c4e0869e77b2651-5efd214aad8811d53797",
-              "file": "01-auth.spec.ts",
-              "line": 5,
+              "id": "d5535330564121f5eed0-a69f0ea147f0f3e6a48e",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 117,
               "column": 3
             },
             {
-              "title": "CT001 validações do cadastro: senha fraca, termos e e-mail inválido",
+              "title": "CT097 navegação por teclado: skip-link, foco visível e modal com Esc",
               "ok": true,
               "tags": [],
               "tests": [
@@ -179,12 +181,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1389,
+                      "duration": 1368,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-18T14:07:33.690Z",
+                      "startTime": "2026-12-18T14:41:20.539Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -192,13 +194,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "791b3c4e0869e77b2651-fafe56889d48f394933b",
-              "file": "01-auth.spec.ts",
-              "line": 12,
+              "id": "d5535330564121f5eed0-3282955422fa7616fc8c",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 135,
               "column": 3
             },
             {
-              "title": "CT003/CT004 login válido e inválido, sem revelar se o e-mail existe",
+              "title": "CT101/CT102/CT103/CT104 modais, mensagens de erro, estados vazios e carregamento",
               "ok": true,
               "tags": [],
               "tests": [
@@ -213,12 +215,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2991,
+                      "duration": 5910,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-18T14:07:35.084Z",
+                      "startTime": "2026-12-18T14:41:21.912Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -226,13 +228,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "791b3c4e0869e77b2651-70ac5f727666ee51409d",
-              "file": "01-auth.spec.ts",
-              "line": 26,
+              "id": "d5535330564121f5eed0-b97c56c9437ceac5a460",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 147,
               "column": 3
             },
             {
-              "title": "CT003 a senha nunca vai para a URL, mesmo se o formulário for enviado sem JavaScript",
+              "title": "CT105 acentuação e textos: nenhuma tela mostra caracteres corrompidos ou textos de desenvolvimento",
               "ok": true,
               "tags": [],
               "tests": [
@@ -247,12 +249,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1514,
+                      "duration": 12616,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-18T14:07:38.081Z",
+                      "startTime": "2026-12-18T14:41:27.828Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -260,13 +262,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "791b3c4e0869e77b2651-f904d5440217f53d57cc",
-              "file": "01-auth.spec.ts",
-              "line": 41,
+              "id": "d5535330564121f5eed0-81a72d407080f5865b98",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 170,
               "column": 3
             },
             {
-              "title": "CT005 logout encerra a sessão e protege as rotas",
+              "title": "CT096/CT106 mobile: sem rolagem horizontal e menu em gaveta",
               "ok": true,
               "tags": [],
               "tests": [
@@ -281,12 +283,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1928,
+                      "duration": 4385,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-18T14:07:39.599Z",
+                      "startTime": "2026-12-18T14:41:40.449Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -294,111 +296,9 @@
                   "status": "expected"
                 }
               ],
-              "id": "791b3c4e0869e77b2651-644116f04c5dfed3a914",
-              "file": "01-auth.spec.ts",
-              "line": 51,
-              "column": 3
-            },
-            {
-              "title": "CT006 recuperação de acesso: link único troca a senha e o token não pode ser reutilizado",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 90000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "desktop",
-                  "projectName": "desktop",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 3534,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-18T14:07:41.531Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "791b3c4e0869e77b2651-21d00cc07aa9aad0a9e0",
-              "file": "01-auth.spec.ts",
-              "line": 62,
-              "column": 3
-            },
-            {
-              "title": "CT007 sessão expirada/inválida redireciona ao login preservando o destino",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 90000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "desktop",
-                  "projectName": "desktop",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 2526,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-18T14:07:45.070Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "791b3c4e0869e77b2651-1b543b9e382a535445f8",
-              "file": "01-auth.spec.ts",
-              "line": 87,
-              "column": 3
-            },
-            {
-              "title": "CT002/CT008 administrador cria usuário, desativa, e o acesso cai imediatamente",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 90000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "desktop",
-                  "projectName": "desktop",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 4526,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-18T14:07:47.600Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "791b3c4e0869e77b2651-b443b957ba6f6e7e4c32",
-              "file": "01-auth.spec.ts",
-              "line": 98,
+              "id": "d5535330564121f5eed0-e76331a9cef44288be83",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 182,
               "column": 3
             }
           ]
@@ -408,9 +308,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-18T14:07:30.388Z",
-    "duration": 22149.302,
-    "expected": 8,
+    "startTime": "2026-12-18T14:41:14.360Z",
+    "duration": 30896.316000000003,
+    "expected": 5,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

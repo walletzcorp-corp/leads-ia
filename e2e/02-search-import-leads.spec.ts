@@ -9,11 +9,11 @@ async function importCsv(page: Page, buf: Buffer, name = 'planilha.csv') {
   await page.goto('/empresas');
   await page.getByRole('button', { name: 'Importar planilha' }).click();
   await page.getByTestId('import-file').setInputFiles({ name, mimeType: 'text/csv', buffer: buf });
-  await expect(page.getByText('Pré-visualização')).toBeVisible();
+  await expect(page.getByText('Pré-visualização (10 primeiras linhas)')).toBeVisible();
   await page.getByRole('button', { name: 'Confirmar importação' }).click();
   await expect(page.getByTestId('import-result')).toBeVisible({ timeout: 30_000 });
   const text = await page.getByTestId('import-result').innerText();
-  await page.getByRole('button', { name: 'Fechar' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Fechar', exact: true }).last().click();
   return text;
 }
 
@@ -39,7 +39,7 @@ test.describe('Importação e pesquisa (CT009–CT030)', () => {
     await page.getByLabel('Busca livre').fill('Beta Empresa 07');
     await page.getByRole('button', { name: 'Buscar' }).click();
     await expect(page.getByText('1 empresa(s) encontrada(s)')).toBeVisible();
-    await expect(page.getByRole('cell', { name: /Beta Empresa 07/ })).toBeVisible();
+    await expect(page.getByRole('cell', { name: /Beta Empresa 07/ }).first()).toBeVisible();
     // CT017 sem resultados + CT018 limpar
     await page.getByLabel('Busca livre').fill('inexistente-zzz');
     await page.getByRole('button', { name: 'Buscar' }).click();
@@ -116,13 +116,13 @@ test.describe('Importação e pesquisa (CT009–CT030)', () => {
   test('CT022 consulta CNPJ na fonte real autorizada (BrasilAPI) e mostra origem', async ({ page }) => {
     await page.goto('/empresas');
     await page.getByRole('button', { name: 'Consultar CNPJ' }).click();
-    await page.getByLabel('CNPJ').fill('00.000.000/0001-91');
-    await page.getByRole('button', { name: 'Consultar' }).click();
+    await page.getByRole('dialog').getByLabel('CNPJ').fill('00.000.000/0001-91');
+    await page.getByRole('dialog').getByRole('button', { name: 'Consultar', exact: true }).click();
     await expect(page.getByTestId('cnpj-result')).toContainText(/BANCO DO BRASIL/i, { timeout: 30_000 });
     await expect(page.getByTestId('cnpj-result')).toContainText(/brasilapi/i);
     // CNPJ inválido é recusado
-    await page.getByLabel('CNPJ').fill('11.111.111/1111-11');
-    await page.getByRole('button', { name: 'Consultar' }).click();
+    await page.getByRole('dialog').getByLabel('CNPJ').fill('11.111.111/1111-11');
+    await page.getByRole('dialog').getByRole('button', { name: 'Consultar', exact: true }).click();
     await expect(page.getByText(/CNPJ inválido|Dados inválidos/).first()).toBeVisible();
   });
 });

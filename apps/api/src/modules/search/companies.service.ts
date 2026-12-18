@@ -74,10 +74,15 @@ export class CompaniesService {
     const keys = companies.flatMap(suppressionKeys);
     if (!keys.length) return new Set<string>();
     const uniq = [...new Map(keys.map((k) => [`${k.kind}:${k.value}`, k])).values()];
-    const rows = await this.prisma.suppression.findMany({
-      where: { tenantId, OR: uniq.map((k) => ({ kind: k.kind, value: k.value })) },
-    });
-    return new Set(rows.map((r) => `${r.kind}:${r.value}`));
+    // Em blocos: lotes grandes (10 mil linhas) estourariam o limite de parâmetros do PostgreSQL numa única consulta.
+    const found = new Set<string>();
+    for (let i = 0; i < uniq.length; i += 500) {
+      const rows = await this.prisma.suppression.findMany({
+        where: { tenantId, OR: uniq.slice(i, i + 500).map((k) => ({ kind: k.kind, value: k.value })) },
+      });
+      for (const r of rows) found.add(`${r.kind}:${r.value}`);
+    }
+    return found;
   }
 
   isSuppressed(set: Set<string>, c: Contactable) {

@@ -314,6 +314,14 @@ describe('Agenda', () => {
     expect((await C.agent.patch(api(`/meetings/${m.id}`)).send({ title: 'x1' })).status).toBe(422); // cancelada
   });
 
+  it('CT073 reagendar com horário local (sem startsAt) realmente altera a reunião e converte o fuso', async () => {
+    const m = (await C.agent.post(api('/meetings')).send({ title: 'Reagendar local', localStart: '2031-05-02T10:00', localEnd: '2031-05-02T11:00', timezone: 'America/Sao_Paulo' })).body;
+    const moved = await C.agent.patch(api(`/meetings/${m.id}`)).send({ localStart: '2031-05-03T10:00', localEnd: '2031-05-03T11:00' });
+    expect(moved.status).toBe(200);
+    expect(new Date(moved.body.startsAt).toISOString()).toBe('2031-05-03T13:00:00.000Z');
+    expect(new Date(moved.body.endsAt).toISOString()).toBe('2031-05-03T14:00:00.000Z');
+  });
+
   it('CT076/CT077 comparecimento e ausência só após o início; registro retroativo exige gestor', async () => {
     const past = { startsAt: future(-5, 10).toISOString(), endsAt: future(-5, 11).toISOString(), retroactive: true };
     const sdr = await createUser(C, h, 'SDR');

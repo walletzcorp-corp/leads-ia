@@ -1,5 +1,6 @@
 import ExcelJS from 'exceljs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { CompaniesService } from '../src/modules/search/companies.service';
 import { api, boot, createUser, Harness, resetDb, signup } from './helpers';
 
 let h: Harness;
@@ -105,6 +106,18 @@ describe('Importação CSV/XLSX', () => {
     await h.jobs.runOnce(10);
     expect((await A.agent.get(api('/companies?q=Duplo Clique'))).body.total).toBe(1);
   });
+});
+
+describe('Escala da importação', () => {
+  it('CT029b consulta de supressão em lote grande (10 mil linhas) não estoura o limite de parâmetros do PostgreSQL', async () => {
+    const svc = new CompaniesService(h.prisma);
+    await h.prisma.suppression.create({ data: { tenantId: A.tenantId, kind: 'PHONE', value: '41999990007', reason: 'teste' } });
+    const drafts = Array.from({ length: 10000 }, (_, i) => ({ phone: `(41) 9${String(9000 + (i % 1000)).padStart(4, '0')}-${String(i).padStart(4, '0')}`, email: `escala${i}@teste.walletz.dev` }));
+    drafts.push({ phone: '(41) 99999-0007', email: '' });
+    const set = await svc.suppressedSet(A.tenantId, drafts);
+    expect(set.has('PHONE:41999990007')).toBe(true);
+    expect(set.size).toBe(1);
+  }, 60_000);
 });
 
 describe('Pesquisa de empresas', () => {

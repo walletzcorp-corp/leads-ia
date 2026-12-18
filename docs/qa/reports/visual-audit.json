@@ -1,0 +1,574 @@
+{
+  "generatedAt": "2026-12-18T14:39:55.540Z",
+  "viewports": [
+    "360x800",
+    "390x844",
+    "430x932",
+    "768x1024",
+    "1366x768",
+    "1440x900",
+    "1920x1080"
+  ],
+  "checks": [
+    {
+      "page": "login",
+      "viewport": "360x800",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "visao-geral",
+      "viewport": "360x800",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "leads",
+      "viewport": "360x800",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "lead-perfil",
+      "viewport": "360x800",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "funil",
+      "viewport": "360x800",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "agenda",
+      "viewport": "360x800",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "relatorios",
+      "viewport": "360x800",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "configuracoes",
+      "viewport": "360x800",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "login",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "visao-geral",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "leads",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "lead-perfil",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "funil",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "agenda",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "relatorios",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "configuracoes",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "login",
+      "viewport": "430x932",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "visao-geral",
+      "viewport": "430x932",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "leads",
+      "viewport": "430x932",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "lead-perfil",
+      "viewport": "430x932",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "funil",
+      "viewport": "430x932",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "agenda",
+      "viewport": "430x932",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "relatorios",
+      "viewport": "430x932",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "configuracoes",
+      "viewport": "430x932",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "login",
+      "viewport": "768x1024",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "visao-geral",
+      "viewport": "768x1024",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "leads",
+      "viewport": "768x1024",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "lead-perfil",
+      "viewport": "768x1024",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "funil",
+      "viewport": "768x1024",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "agenda",
+      "viewport": "768x1024",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "relatorios",
+      "viewport": "768x1024",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "configuracoes",
+      "viewport": "768x1024",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "login",
+      "viewport": "1366x768",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "visao-geral",
+      "viewport": "1366x768",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "leads",
+      "viewport": "1366x768",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "lead-perfil",
+      "viewport": "1366x768",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "funil",
+      "viewport": "1366x768",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "agenda",
+      "viewport": "1366x768",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "relatorios",
+      "viewport": "1366x768",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "configuracoes",
+      "viewport": "1366x768",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "login",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "visao-geral",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "leads",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "lead-perfil",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "funil",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "agenda",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "relatorios",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "configuracoes",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "login",
+      "viewport": "1920x1080",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "visao-geral",
+      "viewport": "1920x1080",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "leads",
+      "viewport": "1920x1080",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "lead-perfil",
+      "viewport": "1920x1080",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "funil",
+      "viewport": "1920x1080",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "agenda",
+      "viewport": "1920x1080",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "relatorios",
+      "viewport": "1920x1080",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "configuracoes",
+      "viewport": "1920x1080",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "empresas",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "pesquisa-ia",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "listas",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "concorrentes",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "campanhas",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "oportunidades",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "atividades",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "integracoes",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "equipes",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "perfil",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "ajuda",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "primeiros-passos",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "empresas",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "pesquisa-ia",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "listas",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "concorrentes",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "campanhas",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "oportunidades",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "atividades",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "integracoes",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "equipes",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "perfil",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "ajuda",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    },
+    {
+      "page": "primeiros-passos",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "clipped": 0,
+      "ok": true
+    }
+  ]
+}

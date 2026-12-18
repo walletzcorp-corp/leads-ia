@@ -141,7 +141,15 @@ export class DiscoveryService implements OnModuleInit {
       await this.usage.record(tenantId, 'COMPANY_QUERY', 1, 0, { source: 'osm', found: drafts.length });
       return { found: drafts.length, created, updated };
     });
-    this.jobs.register('import.process', ({ tenantId, payload }) => this.processImport(tenantId, payload.batchId));
+    this.jobs.register('import.process', async ({ tenantId, payload, attempts, maxAttempts }) => {
+      try {
+        return await this.processImport(tenantId, payload.batchId);
+      } catch (e: any) {
+        // Falha definitiva: o lote não pode ficar eternamente em "processando"
+        if (attempts >= maxAttempts) await this.prisma.importBatch.updateMany({ where: { id: payload.batchId, tenantId }, data: { status: 'FAILED', finishedAt: new Date(), errors: [{ row: 0, message: `Falha no processamento: ${String(e?.message ?? e).slice(0, 200)}` }] } });
+        throw e;
+      }
+    });
   }
 
   async lookupCnpj(tenantId: string, cnpj: string) {

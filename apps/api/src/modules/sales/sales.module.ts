@@ -257,7 +257,7 @@ export class SalesController {
     if (!['SCHEDULED', 'CONFIRMED'].includes(cur.status)) throw new HttpException({ code: 'INVALID_TRANSITION', message: 'Reuniões encerradas ou canceladas não podem ser alteradas' }, 422);
     const d = parsePatch(meetingBase, b);
     const timeChange = d.startsAt || d.endsAt || d.localStart || d.localEnd;
-    const range = timeChange ? resolveRange({ startsAt: d.startsAt ?? cur.startsAt.toISOString(), endsAt: d.endsAt ?? cur.endsAt.toISOString(), localStart: d.localStart, localEnd: d.localEnd, timezone: d.timezone ?? cur.timezone }) : null;
+    const range = timeChange ? resolveRange({ startsAt: d.startsAt ?? (d.localStart ? undefined : cur.startsAt.toISOString()), endsAt: d.endsAt ?? (d.localEnd ? undefined : cur.endsAt.toISOString()), localStart: d.localStart, localEnd: d.localEnd, timezone: d.timezone ?? cur.timezone }) : null;
     if (d.localStart && !d.localEnd && range) { /* mantém a duração quando só o início muda */ }
     if (d.ownerId) await this.checkRefs(u.tenantId, { ownerId: d.ownerId });
     try {

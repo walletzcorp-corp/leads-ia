@@ -1,0 +1,269 @@
+{
+  "generatedAt": "2026-12-18T14:33:06.233Z",
+  "node": "v24.19.0",
+  "api": "http://localhost:4010/api/v1",
+  "note": "Medições locais (PostgreSQL 18 isolado, API NestJS e cliente na mesma máquina). Não representam produção.",
+  "volumes": [
+    {
+      "records": 100,
+      "companiesStored": 100,
+      "importStatus": "DONE",
+      "importCreated": 100,
+      "importSeconds": 1.4,
+      "importRecordsPerSecond": 69,
+      "leadsCreated": 100,
+      "leadsSeconds": 0.9,
+      "endpoints": [
+        {
+          "label": "GET /companies (página 1, 25 itens)",
+          "runs": 20,
+          "p50": 21.1,
+          "p95": 31.9,
+          "max": 35.3
+        },
+        {
+          "label": "GET /companies?q= (busca por nome)",
+          "runs": 20,
+          "p50": 15.6,
+          "p95": 19.9,
+          "max": 26.4
+        },
+        {
+          "label": "GET /companies (segmento+UF+porte)",
+          "runs": 20,
+          "p50": 14.9,
+          "p95": 20.1,
+          "max": 21.5
+        },
+        {
+          "label": "GET /companies (última página)",
+          "runs": 10,
+          "p50": 15.4,
+          "p95": 25.9,
+          "max": 25.9
+        },
+        {
+          "label": "GET /leads (ordenado por score)",
+          "runs": 20,
+          "p50": 15.3,
+          "p95": 26.9,
+          "max": 29.3
+        },
+        {
+          "label": "GET /dashboard",
+          "runs": 20,
+          "p50": 22,
+          "p95": 41.8,
+          "max": 135.8
+        },
+        {
+          "label": "GET /opportunities (funil)",
+          "runs": 10,
+          "p50": 15.9,
+          "p95": 19.4,
+          "max": 19.4
+        }
+      ],
+      "exports": [
+        {
+          "label": "CSV leads",
+          "status": 200,
+          "ms": 73.1,
+          "kb": 12
+        },
+        {
+          "label": "Relatório executivo PDF",
+          "status": 200,
+          "ms": 58.8,
+          "kb": 3
+        },
+        {
+          "label": "Relatório executivo XLSX",
+          "status": 200,
+          "ms": 44.7,
+          "kb": 7
+        },
+        {
+          "label": "Relatório por segmento CSV",
+          "status": 200,
+          "ms": 16.5,
+          "kb": 0
+        }
+      ]
+    },
+    {
+      "records": 1000,
+      "companiesStored": 1000,
+      "importStatus": "DONE",
+      "importCreated": 1000,
+      "importSeconds": 5,
+      "importRecordsPerSecond": 198,
+      "leadsCreated": 1000,
+      "leadsSeconds": 9.5,
+      "endpoints": [
+        {
+          "label": "GET /companies (página 1, 25 itens)",
+          "runs": 20,
+          "p50": 15.8,
+          "p95": 28.6,
+          "max": 29.6
+        },
+        {
+          "label": "GET /companies?q= (busca por nome)",
+          "runs": 20,
+          "p50": 14.6,
+          "p95": 18.5,
+          "max": 19.1
+        },
+        {
+          "label": "GET /companies (segmento+UF+porte)",
+          "runs": 20,
+          "p50": 16.2,
+          "p95": 31.4,
+          "max": 33
+        },
+        {
+          "label": "GET /companies (última página)",
+          "runs": 10,
+          "p50": 15.2,
+          "p95": 29,
+          "max": 29
+        },
+        {
+          "label": "GET /leads (ordenado por score)",
+          "runs": 20,
+          "p50": 15.4,
+          "p95": 22,
+          "max": 26.9
+        },
+        {
+          "label": "GET /dashboard",
+          "runs": 20,
+          "p50": 14.7,
+          "p95": 24,
+          "max": 27.6
+        },
+        {
+          "label": "GET /opportunities (funil)",
+          "runs": 10,
+          "p50": 15.6,
+          "p95": 17.6,
+          "max": 17.6
+        }
+      ],
+      "exports": [
+        {
+          "label": "CSV leads",
+          "status": 200,
+          "ms": 344.7,
+          "kb": 125
+        },
+        {
+          "label": "Relatório executivo PDF",
+          "status": 200,
+          "ms": 18.4,
+          "kb": 3
+        },
+        {
+          "label": "Relatório executivo XLSX",
+          "status": 200,
+          "ms": 21.9,
+          "kb": 7
+        },
+        {
+          "label": "Relatório por segmento CSV",
+          "status": 200,
+          "ms": 37.7,
+          "kb": 0
+        }
+      ]
+    },
+    {
+      "records": 10000,
+      "companiesStored": 10000,
+      "importStatus": "DONE",
+      "importCreated": 10000,
+      "importSeconds": 58.1,
+      "importRecordsPerSecond": 172,
+      "leadsCreated": 2000,
+      "leadsSeconds": 17.5,
+      "endpoints": [
+        {
+          "label": "GET /companies (página 1, 25 itens)",
+          "runs": 20,
+          "p50": 15.8,
+          "p95": 21.2,
+          "max": 22.3
+        },
+        {
+          "label": "GET /companies?q= (busca por nome)",
+          "runs": 20,
+          "p50": 14.9,
+          "p95": 19.3,
+          "max": 28
+        },
+        {
+          "label": "GET /companies (segmento+UF+porte)",
+          "runs": 20,
+          "p50": 20.5,
+          "p95": 32.6,
+          "max": 36.6
+        },
+        {
+          "label": "GET /companies (última página)",
+          "runs": 10,
+          "p50": 30.4,
+          "p95": 39.3,
+          "max": 39.3
+        },
+        {
+          "label": "GET /leads (ordenado por score)",
+          "runs": 20,
+          "p50": 18.5,
+          "p95": 29,
+          "max": 32.3
+        },
+        {
+          "label": "GET /dashboard",
+          "runs": 20,
+          "p50": 28,
+          "p95": 35,
+          "max": 36.2
+        },
+        {
+          "label": "GET /opportunities (funil)",
+          "runs": 10,
+          "p50": 15.8,
+          "p95": 19.1,
+          "max": 19.1
+        }
+      ],
+      "exports": [
+        {
+          "label": "CSV leads",
+          "status": 200,
+          "ms": 574.1,
+          "kb": 254
+        },
+        {
+          "label": "Relatório executivo PDF",
+          "status": 200,
+          "ms": 52.9,
+          "kb": 3
+        },
+        {
+          "label": "Relatório executivo XLSX",
+          "status": 200,
+          "ms": 45.1,
+          "kb": 7
+        },
+        {
+          "label": "Relatório por segmento CSV",
+          "status": 200,
+          "ms": 54.5,
+          "kb": 0
+        }
+      ]
+    }
+  ]
+}

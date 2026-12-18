@@ -3,7 +3,7 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from './prisma.service';
 import { log } from './logger';
 
-export type JobHandler = (job: { id: string; tenantId: string; payload: any; attempts: number }) => Promise<unknown>;
+export type JobHandler = (job: { id: string; tenantId: string; payload: any; attempts: number; maxAttempts: number }) => Promise<unknown>;
 export class PermanentJobError extends Error {}
 
 /** Fila durável em PostgreSQL: tentativas, backoff, idempotência e retomada após falha/restart. */
@@ -67,7 +67,7 @@ export class JobService implements OnModuleInit, OnModuleDestroy {
         const handler = this.handlers.get(job.type);
         try {
           if (!handler) throw new PermanentJobError(`Sem handler para ${job.type}`);
-          const result = await handler({ id: job.id, tenantId: job.tenantId, payload: job.payload, attempts: job.attempts });
+          const result = await handler({ id: job.id, tenantId: job.tenantId, payload: job.payload, attempts: job.attempts, maxAttempts: job.maxAttempts });
           await this.prisma.job.update({ where: { id }, data: { status: 'DONE', result: (result ?? {}) as Prisma.InputJsonValue, finishedAt: new Date(), lastError: null } });
         } catch (e: any) {
           const permanent = e instanceof PermanentJobError || job.attempts >= job.maxAttempts;
