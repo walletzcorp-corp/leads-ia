@@ -130,8 +130,8 @@ export class MetricsService {
       { key: 'potential', label: 'Valor potencial', value: openSum._sum.valueCents ?? 0, format: 'money', href: `/funil${q({})}`, hint: 'Oportunidades em aberto' },
       { key: 'revenue', label: 'Receita contratada', value: wonSum._sum.contractedCents ?? 0, format: 'money', href: `/funil${q({ stage: 'WON' })}` },
       { key: 'conversion', label: 'Taxa de conversão', value: (() => { const r = ratio(wonLeads, leads); return r === null ? null : Math.round(r * 1000) / 10; })(), format: 'percent', href: `/relatorios?type=conversion`, hint: 'Leads com venda ÷ leads cadastrados' },
-      { key: 'costPerLead', label: 'Custo por lead', value: totalCostCents > 0 && leads > 0 ? Math.round(totalCostCents / leads) : null, format: 'money', href: `/custos`, hint: 'Gasto de campanhas + custos de uso registrados ÷ leads' },
-      { key: 'costPerMeeting', label: 'Custo por reunião realizada', value: totalCostCents > 0 && mDone > 0 ? Math.round(totalCostCents / mDone) : null, format: 'money', href: `/custos`, hint: 'Mesma base de custo ÷ reuniões realizadas' },
+      { key: 'costPerLead', label: 'Custo por lead', value: totalCostCents > 0 && leads > 0 ? Math.round(totalCostCents / leads) : null, format: 'money', href: `/relatorios?type=costs`, hint: 'Gasto de campanhas + custos de uso registrados ÷ leads' },
+      { key: 'costPerMeeting', label: 'Custo por reunião realizada', value: totalCostCents > 0 && mDone > 0 ? Math.round(totalCostCents / mDone) : null, format: 'money', href: `/relatorios?type=costs`, hint: 'Mesma base de custo ÷ reuniões realizadas' },
     ];
     return { cards, totalCostCents, testActivities: testActs, filters: f };
   }

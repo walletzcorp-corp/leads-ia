@@ -31,7 +31,7 @@ export default defineConfig({
       NODE_ENV: 'test',
       DATABASE_URL: env.TEST_DATABASE_URL || 'postgresql://leads@127.0.0.1:5443/walletz_leads_test',
       JWT_SECRET: 'test-secret',
-      WEB_ORIGIN: 'http://localhost:3010',
+      WEB_ORIGIN: 'http://localhost:3015',
       DEV_EXPOSE_RESET_LINK: '1',
       JOBS_AUTORUN: '0',
       RATE_LIMIT: '100000',

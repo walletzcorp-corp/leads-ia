@@ -41,7 +41,7 @@ export async function boot(): Promise<Harness> {
   mod.get(AiService).setProvider(fakeAi);
   return {
     app, prisma: mod.get(PrismaService), jobs: mod.get(JobService), ai: fakeAi, http,
-    agent: () => supertest.agent(app.getHttpServer()).set('Origin', 'http://localhost:3010'),
+    agent: () => supertest.agent(app.getHttpServer()).set('Origin', 'http://localhost:3015'),
     close: () => app.close(),
   };
 }

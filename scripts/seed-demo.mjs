@@ -5,7 +5,7 @@
 import crypto from 'node:crypto';
 
 const API = process.env.API_URL ?? 'http://localhost:4010/api/v1';
-const ORIGIN = process.env.WEB_ORIGIN ?? 'http://localhost:3010';
+const ORIGIN = process.env.WEB_ORIGIN ?? 'http://localhost:3015';
 const password = process.env.SEED_PASSWORD ?? `Wl!${crypto.randomBytes(6).toString('hex')}9a`;
 
 async function call(method, path, body, cookie) {

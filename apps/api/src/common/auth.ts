@@ -34,7 +34,7 @@ export class AuthGuard implements CanActivate {
     // Defesa CSRF: em requisições mutáveis, Origin (quando presente) deve ser o do frontend
     if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
       const origin = req.headers.origin as string | undefined;
-      const allowed = (process.env.WEB_ORIGIN || 'http://localhost:3010').split(',');
+      const allowed = (process.env.WEB_ORIGIN || 'http://localhost:3015').split(',');
       if (origin && !allowed.includes(origin)) throw new ForbiddenException({ code: 'CSRF', message: 'Origem não permitida' });
     }
 
