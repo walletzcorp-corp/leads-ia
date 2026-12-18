@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { AuthUser, CurrentUser, Need } from '../../common/auth';
 import { AuditService } from '../../common/audit.service';
 import { PrismaService } from '../../common/prisma.service';
-import { parse, uuid } from '../../common/zod';
+import { parse, parsePatch, uuid } from '../../common/zod';
 import { DEFAULT_WEIGHTS, validateWeights } from '../../domain/score';
 import { passwordSchema } from '../auth/auth.module';
 import { JobService } from '../../common/jobs.service';
@@ -139,7 +139,7 @@ export class TenantController {
   @Patch('products/:id') @Need('settings:write')
   async updateProduct(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() b: unknown) {
     parse(uuid, id);
-    const d = parse(productSchema.partial(), b);
+    const d = parsePatch(productSchema, b);
     const r = await this.prisma.product.updateMany({ where: { id, tenantId: u.tenantId }, data: { ...d, description: d.description ?? undefined } });
     if (!r.count) throw new NotFoundException({ code: 'NOT_FOUND', message: 'Produto não encontrado' });
     return this.prisma.product.findUniqueOrThrow({ where: { id } });

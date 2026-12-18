@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { AuthUser, CurrentUser, Need } from '../../common/auth';
 import { AuditService } from '../../common/audit.service';
 import { PrismaService } from '../../common/prisma.service';
-import { parse, uuid } from '../../common/zod';
+import { parse, parsePatch, uuid } from '../../common/zod';
 import { CompaniesService } from '../search/companies.service';
 
 export const STAGES: Stage[] = ['NEW_LEAD', 'IN_ANALYSIS', 'QUALIFIED', 'CONTACTED', 'IN_PROGRESS', 'MEETING_SCHEDULED', 'MEETING_DONE', 'PROPOSAL_SENT', 'NEGOTIATION', 'WON', 'LOST'];
@@ -255,7 +255,7 @@ export class SalesController {
     const cur = await this.prisma.meeting.findFirst({ where: { id, tenantId: u.tenantId } });
     if (!cur) throw new NotFoundException({ code: 'NOT_FOUND', message: 'Reunião não encontrada' });
     if (!['SCHEDULED', 'CONFIRMED'].includes(cur.status)) throw new HttpException({ code: 'INVALID_TRANSITION', message: 'Reuniões encerradas ou canceladas não podem ser alteradas' }, 422);
-    const d = parse(meetingBase.partial(), b);
+    const d = parsePatch(meetingBase, b);
     const timeChange = d.startsAt || d.endsAt || d.localStart || d.localEnd;
     const range = timeChange ? resolveRange({ startsAt: d.startsAt ?? cur.startsAt.toISOString(), endsAt: d.endsAt ?? cur.endsAt.toISOString(), localStart: d.localStart, localEnd: d.localEnd, timezone: d.timezone ?? cur.timezone }) : null;
     if (d.localStart && !d.localEnd && range) { /* mantém a duração quando só o início muda */ }
@@ -348,7 +348,7 @@ export class SalesController {
   async patchCampaign(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() b: unknown) {
     const cur = await this.mustCampaign(u.tenantId, id);
     if (cur.status === 'FINISHED') throw new HttpException({ code: 'INVALID_TRANSITION', message: 'Campanha finalizada não pode ser editada' }, 422);
-    const d = parse(campaignSchema.partial(), b);
+    const d = parsePatch(campaignSchema, b);
     await this.checkRefs(u.tenantId, d);
     return this.prisma.campaign.update({
       where: { id },

@@ -85,7 +85,7 @@ export class CompaniesService {
   }
 
   /** Grava (ou mescla) uma empresa descoberta. Nunca sobrescreve dado existente com vazio. */
-  async upsert(tenantId: string, d: CompanyDraft) {
+  async upsert(tenantId: string, d: CompanyDraft, opts: { authoritative?: boolean } = {}) {
     const key = dedupeKey(d);
     const data: Prisma.CompanyUncheckedCreateInput = {
       tenantId,
@@ -131,8 +131,12 @@ export class CompaniesService {
       }
     }
     const patch: Record<string, unknown> = { fetchedAt: new Date() };
+    // Fonte oficial (Receita Federal): campos cadastrais oficiais prevalecem; contatos informados pelo usuário são preservados.
+    const REGISTRY = ['name', 'tradeName', 'cnpj', 'cnae', 'cnaeDescription', 'state', 'city', 'neighborhood', 'zip', 'street', 'size', 'openedAt', 'registrationStatus', 'capital'];
+    if (opts.authoritative) Object.assign(patch, { source: d.source, sourceRef: d.sourceRef ?? null, sourceUrl: d.sourceUrl ?? null, sourceLicense: d.sourceLicense ?? null });
     for (const [k, v] of Object.entries(data)) {
       if (['tenantId', 'dedupeKey', 'source', 'sourceRef', 'sourceUrl', 'sourceLicense'].includes(k)) continue;
+      if (opts.authoritative && REGISTRY.includes(k) && v !== null && v !== undefined && v !== '') { patch[k] = v; continue; }
       const cur = (existing as any)[k];
       const empty =
         cur === null || cur === undefined || cur === '' ||

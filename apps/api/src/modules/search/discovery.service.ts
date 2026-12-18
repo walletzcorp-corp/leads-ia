@@ -3,8 +3,8 @@ import ExcelJS from 'exceljs';
 import Papa from 'papaparse';
 import { PrismaService } from '../../common/prisma.service';
 import { UsageService } from '../../common/usage.service';
-import { validEmail } from '../../domain/score';
-import { isValidCnpj, normalizePhone, normalizeSize, normalizeUrl } from '../../domain/utils';
+import { validEmail, validPhone } from '../../domain/score';
+import { isValidCnpj, normalizeSize, normalizeUrl } from '../../domain/utils';
 import { BrasilApiConnector, CompanyDraft, ConnectorError, FetchFn, HTTP_FETCH, OverpassConnector } from './connectors';
 import { CompaniesService } from './companies.service';
 import { JobService, PermanentJobError } from '../../common/jobs.service';
@@ -91,7 +91,7 @@ export async function parseSpreadsheet(
   }
   let text = buf.toString('utf8');
   if (text.includes('�')) text = buf.toString('latin1'); // CSV legado em Windows-1252
-  text = text.replace(/^﻿/, '');
+  text = text.replace(/^\uFEFF/, '');
   if (!text.trim()) throw new BadRequestException({ code: 'EMPTY_FILE', message: 'O arquivo está vazio' });
   const r = Papa.parse<Record<string, string>>(text, { header: true, skipEmptyLines: 'greedy', transformHeader: (h) => h.trim() });
   const columns = (r.meta.fields ?? []).filter(Boolean);
@@ -148,7 +148,16 @@ export class DiscoveryService implements OnModuleInit {
     await this.usage.assertQuota(tenantId, 'COMPANY_QUERY');
     const draft = await this.brasil().cnpj(cnpj);
     await this.usage.record(tenantId, 'COMPANY_QUERY', 1, 0, { source: 'brasilapi' });
-    const { company, created } = await this.companies.upsert(tenantId, draft);
+    const { company, created } = await this.companies.upsert(tenantId, draft, { authoritative: true });
+    // Sócios/administradores do QSA (dado público da Receita) viram contatos de decisores quando já existe lead
+    const lead = await this.prisma.lead.findUnique({ where: { companyId: company.id } });
+    if (lead) {
+      const existing = new Set((await this.prisma.contact.findMany({ where: { tenantId, leadId: lead.id } })).map((c) => c.name.toLowerCase()));
+      for (const p of draft.partners ?? []) {
+        if (existing.has(p.name.toLowerCase())) continue;
+        await this.prisma.contact.create({ data: { tenantId, leadId: lead.id, name: p.name, role: p.role, isDecisionMaker: /administrador|diretor|presidente|s[oó]cio/i.test(p.role), source: 'brasilapi_qsa', sourceUrl: draft.sourceUrl } });
+      }
+    }
     return { company, created, partners: draft.partners ?? [] };
   }
 
@@ -177,7 +186,7 @@ export class DiscoveryService implements OnModuleInit {
       const email = get(r, 'email');
       if (email && !validEmail(email)) { invalid++; errors.push({ row: line, message: `E-mail inválido: ${email}` }); continue; }
       const phoneRaw = get(r, 'phone');
-      if (phoneRaw && !normalizePhone(phoneRaw)) { invalid++; errors.push({ row: line, message: `Telefone inválido: ${phoneRaw}` }); continue; }
+      if (phoneRaw && !validPhone(phoneRaw)) { invalid++; errors.push({ row: line, message: `Telefone inválido: ${phoneRaw}` }); continue; }
       const website = normalizeUrl(get(r, 'website'));
       if (this.companies.isSuppressed(suppressed, { phone: phoneRaw, email, cnpj, website })) {
         blocked++;

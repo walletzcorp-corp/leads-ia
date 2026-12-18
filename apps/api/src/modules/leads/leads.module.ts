@@ -5,9 +5,9 @@ import { AuthUser, CurrentUser, Need } from '../../common/auth';
 import { AuditService } from '../../common/audit.service';
 import { PrismaService } from '../../common/prisma.service';
 import { ScoreService } from '../../common/score.service';
-import { parse, uuid } from '../../common/zod';
-import { validEmail } from '../../domain/score';
-import { dedupeKey, domainOf, isValidCnpj, normalizePhone, normalizeSize, normalizeUrl, onlyDigits } from '../../domain/utils';
+import { parse, parsePatch, uuid } from '../../common/zod';
+import { validEmail, validPhone } from '../../domain/score';
+import { dedupeKey, domainOf, isValidCnpj, normalizeSize, normalizeUrl, onlyDigits } from '../../domain/utils';
 import { CompaniesService, suppressionKeys } from '../search/companies.service';
 import { SearchModule } from '../search/search.module';
 
@@ -23,7 +23,7 @@ const companyFields = {
   zip: z.string().trim().max(10).nullish(),
   street: z.string().trim().max(200).nullish(),
   size: z.string().trim().max(20).nullish(),
-  phone: z.string().trim().max(30).nullish().refine((v) => !v || !!normalizePhone(v), 'Telefone inválido'),
+  phone: z.string().trim().max(30).nullish().refine((v) => !v || validPhone(v), 'Telefone inválido'),
   email: z.string().trim().toLowerCase().max(200).nullish().refine((v) => !v || validEmail(v), 'E-mail inválido'),
   website: z.string().trim().max(200).nullish(),
   social: z.record(z.string(), z.string().max(200)).optional(),
@@ -236,7 +236,7 @@ export class LeadsController {
     await this.mustLead(u.tenantId, id);
     const d = parse(contactSchema, b);
     if (d.email && !validEmail(d.email)) throw new BadRequestException({ code: 'VALIDATION', message: 'E-mail inválido' });
-    if (d.phone && !normalizePhone(d.phone)) throw new BadRequestException({ code: 'VALIDATION', message: 'Telefone inválido' });
+    if (d.phone && !validPhone(d.phone)) throw new BadRequestException({ code: 'VALIDATION', message: 'Telefone inválido' });
     return this.prisma.contact.create({ data: { tenantId: u.tenantId, leadId: id, name: d.name, role: d.role ?? null, phone: d.phone ?? null, email: d.email ?? null, isDecisionMaker: d.isDecisionMaker, source: d.source, sourceUrl: d.sourceUrl ?? null } });
   }
 
@@ -356,7 +356,7 @@ export class LeadsController {
   @Patch('lists/:id') @Need('lists:write')
   async editList(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() b: unknown) {
     await this.mustList(u.tenantId, id);
-    const d = parse(listSchema.partial(), b);
+    const d = parsePatch(listSchema, b);
     return this.prisma.list.update({ where: { id }, data: { name: d.name, description: d.description ?? undefined } });
   }
 

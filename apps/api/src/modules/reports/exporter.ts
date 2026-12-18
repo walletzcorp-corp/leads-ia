@@ -167,6 +167,7 @@ export function toPdf(r: ReportData): Promise<Buffer> {
     const range = doc.bufferedPageRange();
     for (let i = 0; i < range.count; i++) {
       doc.switchToPage(range.start + i);
+      doc.page.margins.bottom = 0; // evita página extra ao escrever o rodapé
       doc.fillColor('#94A3B8').font('Helvetica').fontSize(8).text(`Walletz Leads AI · ${r.tenantName} · Página ${i + 1} de ${range.count}`, M, H - 28, { width: usable, align: 'center', lineBreak: false });
     }
     doc.end();

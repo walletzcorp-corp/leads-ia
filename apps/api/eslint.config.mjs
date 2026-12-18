@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'prisma'] },
+  { ignores: ['dist', 'node_modules', 'prisma', 'test/pdf-check.cjs'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

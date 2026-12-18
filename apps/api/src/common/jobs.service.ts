@@ -47,8 +47,8 @@ export class JobService implements OnModuleInit, OnModuleDestroy {
 
   private async claim() {
     const rows = await this.prisma.$queryRaw<{ id: string }[]>`
-      UPDATE "Job" SET status = 'RUNNING', "lockedAt" = now(), attempts = attempts + 1
-      WHERE id = (SELECT id FROM "Job" WHERE status = 'QUEUED' AND "runAt" <= now() ORDER BY "runAt" LIMIT 1 FOR UPDATE SKIP LOCKED)
+      UPDATE "Job" SET status = 'RUNNING', "lockedAt" = (now() AT TIME ZONE 'UTC'), attempts = attempts + 1
+      WHERE id = (SELECT id FROM "Job" WHERE status = 'QUEUED' AND "runAt" <= (now() AT TIME ZONE 'UTC') ORDER BY "runAt" LIMIT 1 FOR UPDATE SKIP LOCKED)
       RETURNING id`;
     return rows[0]?.id;
   }

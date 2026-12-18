@@ -56,6 +56,13 @@ export class ReportBuilder {
           ]);
           rows.push({ seller: u.name, leads, contacted, meetingsDone: done, proposals: props.length, sales: won, revenue: rev._sum.contractedCents ?? 0 });
         }
+        if (!f.ownerId) {
+          const [leads, contacted] = await Promise.all([
+            this.prisma.lead.count({ where: { ...lw, ownerId: null, ...(period ? { createdAt: period } : {}) } }),
+            this.prisma.lead.count({ where: { ...lw, ownerId: null, lastContactAt: { not: null }, ...(period ? { createdAt: period } : {}) } }),
+          ]);
+          rows.push({ seller: 'Sem responsável', leads, contacted, meetingsDone: 0, proposals: 0, sales: 0, revenue: 0 });
+        }
         return { ...base, columns: [{ key: 'seller', label: 'Vendedor', type: 'text' }, { key: 'leads', label: 'Leads', type: 'int' }, { key: 'contacted', label: 'Contatados', type: 'int' }, { key: 'meetingsDone', label: 'Reuniões realizadas', type: 'int' }, { key: 'proposals', label: 'Propostas', type: 'int' }, { key: 'sales', label: 'Vendas', type: 'int' }, { key: 'revenue', label: 'Receita contratada', type: 'money' }], rows, totals: this.sum(rows, ['leads', 'contacted', 'meetingsDone', 'proposals', 'sales', 'revenue']) };
       }
       case 'campaign': {
