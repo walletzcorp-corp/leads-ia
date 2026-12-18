@@ -13,7 +13,7 @@ export default function PrimeirosPassos() {
   const products = useQuery<any[]>({ queryKey: ['products'], queryFn: () => api('/products') });
   const leads = useQuery<{ total: number }>({ queryKey: ['leads', 'count'], queryFn: () => api('/leads?pageSize=1') });
   const done = useMutation({ mutationFn: () => api('/tenant', { method: 'PATCH', body: { onboarded: true } }), onSuccess: () => { qc.invalidateQueries({ queryKey: ['me'] }); toast.ok('Configuração inicial concluída.'); }, onError: toast.err });
-  const icpOk = !!t.data && (t.data.icp.segments.length > 0 || t.data.icp.cnaePrefixes.length > 0);
+  const icpOk = !!t.data && ((t.data.icp?.segments?.length ?? 0) > 0 || (t.data.icp?.cnaePrefixes?.length ?? 0) > 0);
   const steps = [
     { ok: icpOk, title: 'Defina seu público-alvo (ICP)', hint: 'Sem ICP o score não pontua segmento, região e porte.', href: '/configuracoes', cta: 'Configurar ICP' },
     { ok: (products.data?.length ?? 0) > 0, title: 'Cadastre seu portfólio de produtos', hint: 'Permite recomendações rastreáveis de produto por lead.', href: '/configuracoes', cta: 'Cadastrar produtos' },

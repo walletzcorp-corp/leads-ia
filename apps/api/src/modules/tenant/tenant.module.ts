@@ -51,7 +51,7 @@ export class TenantService {
 
   async get(tenantId: string) {
     const t = await this.prisma.tenant.findUniqueOrThrow({ where: { id: tenantId } });
-    return { ...t, defaultWeights: DEFAULT_WEIGHTS };
+    return { ...t, icp: icpSchema.parse(t.icp ?? {}), defaultWeights: DEFAULT_WEIGHTS };
   }
 
   async update(u: AuthUser, input: z.infer<typeof tenantUpdate>) {
