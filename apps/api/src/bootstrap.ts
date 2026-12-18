@@ -4,6 +4,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
+import { jwtSecret } from './common/auth';
 
 export function configureApp(app: INestApplication) {
   app.setGlobalPrefix('api/v1');
@@ -16,6 +17,7 @@ export function configureApp(app: INestApplication) {
 }
 
 export async function createApp(): Promise<INestApplication> {
+  jwtSecret(); // falha cedo em produção sem segredo forte
   const app = await NestFactory.create(AppModule, { logger: process.env.NODE_ENV === 'test' ? false : ['error', 'warn'] });
   configureApp(app);
   return app;

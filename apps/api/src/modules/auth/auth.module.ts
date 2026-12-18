@@ -22,6 +22,7 @@ const registerSchema = z.object({
   name: z.string().trim().min(2).max(120),
   email: z.string().trim().toLowerCase().email(),
   password: passwordSchema,
+  accept: z.boolean().optional(), // aceite dos termos/política (registrado na auditoria)
 });
 const loginSchema = z.object({ email: z.string().trim().toLowerCase().email(), password: z.string().min(1) });
 const forgotSchema = z.object({ email: z.string().trim().toLowerCase().email() });
@@ -54,7 +55,7 @@ export class AuthService {
       const tenant = await tx.tenant.create({ data: { name: input.companyName, slug, kind: 'CLIENT' } });
       return tx.user.create({ data: { tenantId: tenant.id, email: input.email, name: input.name, passwordHash, role: 'COMPANY_ADMIN' } });
     });
-    await this.audit.log({ tenantId: user.tenantId, userId: user.id, action: 'tenant.register', entity: 'Tenant', entityId: user.tenantId, ip });
+    await this.audit.log({ tenantId: user.tenantId, userId: user.id, action: 'tenant.register', entity: 'Tenant', entityId: user.tenantId, ip, meta: { termsAccepted: input.accept === true, acceptedAt: new Date().toISOString() } });
     return user;
   }
 

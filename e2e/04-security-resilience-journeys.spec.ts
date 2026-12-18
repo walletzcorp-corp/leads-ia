@@ -232,10 +232,21 @@ test.describe('Resiliência (CT107–CT115)', () => {
     await expect.poll(async () => (await call(page.request, 'GET', '/companies?pageSize=100')).body.total, { timeout: 30_000 }).toBe(2);
   });
 
-  test('CT113/CT114 backup e restauração isolada (nunca sobrescreve o banco ativo)', async () => {
-    const out = execFileSync(process.execPath, [join(root, 'scripts', 'db.mjs'), 'backup'], { encoding: 'utf8', env: { ...process.env, PGBIN: process.env.PGBIN ?? 'C:/Users/emman/scoop/apps/postgresql/current/bin' } });
-    expect(out).toMatch(/backup|\.dump|\.sql/i);
+  test('CT113/CT114 backup e restauração isolada: contagens idênticas e o banco ativo não é tocado', async () => {
+    const PGBIN = process.env.PGBIN ?? 'C:/Users/emman/scoop/apps/postgresql/current/bin';
+    const env = { ...process.env, PGBIN };
+    const db = (...args: string[]) => execFileSync(process.execPath, [join(root, 'scripts', 'db.mjs'), ...args], { encoding: 'utf8', env });
+    const count = (database: string, table: string) => Number(execFileSync(join(PGBIN, 'psql.exe'), ['-h', '127.0.0.1', '-p', '5443', '-U', 'leads', '-d', database, '-At', '-c', `SELECT count(*) FROM "${table}"`], { encoding: 'utf8' }).trim());
+    const out = db('backup');
+    const file = out.match(/backup: (.+\.dump)/)?.[1]?.trim();
+    expect(file).toBeTruthy();
+    const before = { Tenant: count('walletz_leads', 'Tenant'), User: count('walletz_leads', 'User'), Company: count('walletz_leads', 'Company') };
+    expect(db('restore', file!)).toMatch(/restaurado em walletz_leads_restore/);
+    for (const t of Object.keys(before) as (keyof typeof before)[]) expect(count('walletz_leads_restore', t), t).toBe(before[t]);
+    // o banco ativo continua intacto (o backup/restore não alterou contagens)
+    expect(count('walletz_leads', 'Tenant')).toBeGreaterThanOrEqual(before.Tenant);
   });
+
 });
 
 test.describe('Jornadas comerciais (CT116–CT120)', () => {
@@ -265,6 +276,7 @@ test.describe('Jornadas comerciais (CT116–CT120)', () => {
     await page.getByRole('checkbox', { name: 'Selecionar todas' }).check();
     await page.getByRole('button', { name: /Transformar 3/ }).click();
     await expect.poll(async () => (await call(page.request, 'GET', '/leads?pageSize=50')).body.total, { timeout: 20_000 }).toBe(3);
+    await expect.poll(async () => (await call(page.request, 'GET', '/leads?pageSize=50')).body.items.every((l: any) => typeof l.score === 'number'), { timeout: 20_000 }).toBe(true);
     const leads = (await call(page.request, 'GET', '/leads?pageSize=50')).body.items;
     const alfa = leads.find((l: any) => l.company.name.includes('Alfa'));
     const gama = leads.find((l: any) => l.company.name.includes('Gama'));

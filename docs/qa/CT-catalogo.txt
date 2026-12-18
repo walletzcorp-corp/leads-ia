@@ -1,0 +1,120 @@
+CT001 - Cadastro de empresa.
+CT002 - Cadastro de usuário.
+CT003 - Login válido.
+CT004 - Login inválido.
+CT005 - Logout.
+CT006 - Recuperação de acesso.
+CT007 - Sessão expirada.
+CT008 - Usuário desativado.
+CT009 - Pesquisa por nome.
+CT010 - Pesquisa por CNPJ.
+CT011 - Pesquisa por CNAE.
+CT012 - Pesquisa por segmento.
+CT013 - Pesquisa por cidade.
+CT014 - Pesquisa por estado.
+CT015 - Pesquisa por porte.
+CT016 - Pesquisa combinada.
+CT017 - Pesquisa sem resultados.
+CT018 - Limpeza dos filtros.
+CT019 - Pesquisa salva.
+CT020 - Paginação.
+CT021 - Ordenação.
+CT022 - Consulta à fonte real autorizada.
+CT023 - Importação CSV.
+CT024 - Importação XLSX.
+CT025 - Arquivo inválido.
+CT026 - Colunas ausentes.
+CT027 - Registros duplicados.
+CT028 - Registros incompletos.
+CT029 - Reimportação.
+CT030 - Histórico de importações.
+CT031 - Cadastro manual.
+CT032 - Edição.
+CT033 - Exclusão autorizada.
+CT034 - Inclusão em lista.
+CT035 - Remoção de lista.
+CT036 - Distribuição para vendedor.
+CT037 - Histórico.
+CT038 - Bloqueio de contato.
+CT039 - Reimportação de contato bloqueado.
+CT040 - Análise real por IA.
+CT041 - Geração de abordagem.
+CT042 - Recomendação de produto.
+CT043 - Dados insuficientes.
+CT044 - Indisponibilidade do provedor.
+CT045 - Limite de consumo.
+CT046 - Informação sem evidência.
+CT047 - Tentativa de alteração indevida das regras.
+CT048 - Pesquisa por linguagem natural.
+CT049 - Pontuação mínima.
+CT050 - Pontuação máxima.
+CT051 - Valores intermediários.
+CT052 - Limites entre classificações.
+CT053 - Dados ausentes.
+CT054 - Alteração de pesos.
+CT055 - Histórico de pontuação.
+CT056 - Criar campanha.
+CT057 - Editar campanha.
+CT058 - Adicionar lista.
+CT059 - Remover lead.
+CT060 - Pausar campanha.
+CT061 - Finalizar campanha.
+CT062 - Impedir contato suprimido.
+CT063 - Verificar resultados.
+CT064 - Criar oportunidade.
+CT065 - Movimentar cartão.
+CT066 - Alterar responsável.
+CT067 - Registrar proposta.
+CT068 - Registrar venda.
+CT069 - Registrar perda.
+CT070 - Atualização concorrente.
+CT071 - Persistência após recarregar.
+CT072 - Criar reunião.
+CT073 - Reagendar.
+CT074 - Cancelar.
+CT075 - Alterar responsável.
+CT076 - Registrar ausência.
+CT077 - Registrar comparecimento.
+CT078 - Horário duplicado.
+CT079 - Fuso horário.
+CT080 - Falha de calendário externo, se integrado.
+CT081 - Relatório executivo.
+CT082 - Relatório por período.
+CT083 - Relatório por empresa.
+CT084 - Exportação PDF.
+CT085 - Exportação XLSX.
+CT086 - Exportação CSV.
+CT087 - Conferência dos totais.
+CT088 - Isolamento de empresas.
+CT089 - Permissões por perfil.
+CT090 - Acesso a recurso de outra empresa.
+CT091 - Exportação entre empresas.
+CT092 - Verificação de logs sensíveis.
+CT093 - Credencial inválida.
+CT094 - Limite de requisições.
+CT095 - Navegação completa desktop.
+CT096 - Navegação completa mobile.
+CT097 - Navegação por teclado.
+CT098 - Todos os menus.
+CT099 - Todos os botões.
+CT100 - Todos os formulários.
+CT101 - Modais.
+CT102 - Mensagens de erro.
+CT103 - Estados vazios.
+CT104 - Estados de carregamento.
+CT105 - Acentuação e textos.
+CT106 - Layout sem sobreposição.
+CT107 - Reinício do backend.
+CT108 - Reinício do frontend.
+CT109 - Persistência depois do reinício.
+CT110 - Falha de integração externa.
+CT111 - Retomada de processamento.
+CT112 - Operação duplicada.
+CT113 - Backup.
+CT114 - Restauração isolada.
+CT115 - Retorno da versão anterior.
+CT116 - Onboarding de empresa.
+CT117 - Configuração de portfólio.
+CT118 - Pesquisa comercial completa.
+CT119 - Operação de agência.
+CT120 - Jornada completa até reunião realizada.

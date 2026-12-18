@@ -11,7 +11,12 @@ import { can, Perm } from './permissions';
 export type AuthUser = { id: string; tenantId: string; role: Role; email: string; name: string };
 
 export const COOKIE = 'wl_session';
-export const jwtSecret = () => process.env.JWT_SECRET || 'dev-only-secret';
+export const jwtSecret = () => {
+  const s = process.env.JWT_SECRET;
+  // Em produção a ausência/fraqueza do segredo derruba a inicialização, nunca cai num valor padrão.
+  if (process.env.NODE_ENV === 'production' && (!s || s.length < 32)) throw new Error('JWT_SECRET ausente ou com menos de 32 caracteres (obrigatório em produção)');
+  return s || 'dev-only-secret';
+};
 export const SESSION_HOURS = 12;
 
 export function signSession(u: { id: string; tenantId: string; sessionEpoch: number }, hours = SESSION_HOURS) {

@@ -3,10 +3,7 @@
     "argv": [
       "C:\\Program Files\\nodejs\\node.exe",
       "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\node_modules\\@playwright\\test\\cli.js",
-      "test",
-      "e2e/04-security-resilience-journeys.spec.ts",
-      "-g",
-      "CT095"
+      "test"
     ],
     "configFile": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\playwright.config.ts",
     "rootDir": "C:/Users/emman/Desktop/walletz-leads-ai/e2e",
@@ -119,12 +116,1525 @@
   },
   "suites": [
     {
+      "title": "01-auth.spec.ts",
+      "file": "01-auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Acesso (CT001–CT008)",
+          "file": "01-auth.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CT001 cadastro de empresa pela interface leva aos primeiros passos",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1729,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:07:15.889Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "791b3c4e0869e77b2651-5efd214aad8811d53797",
+              "file": "01-auth.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "CT001 validações do cadastro: senha fraca, termos e e-mail inválido",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 894,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:07:18.195Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "791b3c4e0869e77b2651-fafe56889d48f394933b",
+              "file": "01-auth.spec.ts",
+              "line": 12,
+              "column": 3
+            },
+            {
+              "title": "CT003/CT004 login válido e inválido, sem revelar se o e-mail existe",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4214,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:07:19.095Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "791b3c4e0869e77b2651-70ac5f727666ee51409d",
+              "file": "01-auth.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "CT003 a senha nunca vai para a URL, mesmo se o formulário for enviado sem JavaScript",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1780,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:07:23.313Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "791b3c4e0869e77b2651-f904d5440217f53d57cc",
+              "file": "01-auth.spec.ts",
+              "line": 41,
+              "column": 3
+            },
+            {
+              "title": "CT005 logout encerra a sessão e protege as rotas",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2181,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:07:25.097Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "791b3c4e0869e77b2651-644116f04c5dfed3a914",
+              "file": "01-auth.spec.ts",
+              "line": 51,
+              "column": 3
+            },
+            {
+              "title": "CT006 recuperação de acesso: link único troca a senha e o token não pode ser reutilizado",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3613,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:07:27.282Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "791b3c4e0869e77b2651-21d00cc07aa9aad0a9e0",
+              "file": "01-auth.spec.ts",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "CT007 sessão expirada/inválida redireciona ao login preservando o destino",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2086,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:07:30.900Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "791b3c4e0869e77b2651-1b543b9e382a535445f8",
+              "file": "01-auth.spec.ts",
+              "line": 87,
+              "column": 3
+            },
+            {
+              "title": "CT002/CT008 administrador cria usuário, desativa, e o acesso cai imediatamente",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4895,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:07:32.991Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "791b3c4e0869e77b2651-b443b957ba6f6e7e4c32",
+              "file": "01-auth.spec.ts",
+              "line": 98,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "02-search-import-leads.spec.ts",
+      "file": "02-search-import-leads.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Importação e pesquisa (CT009–CT030)",
+          "file": "02-search-import-leads.spec.ts",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CT023/CT030 importa CSV pela interface com pré-visualização e fica no histórico",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3763,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:07:38.830Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bf9ceeb36d554e8abe1d-f35f1a5b678cf618e174",
+              "file": "02-search-import-leads.spec.ts",
+              "line": 23,
+              "column": 3
+            },
+            {
+              "title": "CT009–CT016/CT017/CT018/CT020/CT021 busca por nome, segmento, cidade, UF, porte; sem resultado; limpar; paginação e ordenação",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6431,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:07:42.598Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bf9ceeb36d554e8abe1d-105d9c194587943f3de4",
+              "file": "02-search-import-leads.spec.ts",
+              "line": 30,
+              "column": 3
+            },
+            {
+              "title": "CT019 salvar e reaplicar uma pesquisa",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4297,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:07:49.035Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bf9ceeb36d554e8abe1d-4758f325b80d3ac4e5bd",
+              "file": "02-search-import-leads.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "CT024 importa XLSX real",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3550,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:07:53.337Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bf9ceeb36d554e8abe1d-254ce1514100e78e69f8",
+              "file": "02-search-import-leads.spec.ts",
+              "line": 79,
+              "column": 3
+            },
+            {
+              "title": "CT025/CT026 arquivo inválido e coluna obrigatória ausente",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1572,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:07:56.892Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bf9ceeb36d554e8abe1d-c1aa4c19ffd1c72e8a52",
+              "file": "02-search-import-leads.spec.ts",
+              "line": 92,
+              "column": 3
+            },
+            {
+              "title": "CT027/CT028/CT029 duplicados, incompletos e reimportação do mesmo arquivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6083,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:07:58.469Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bf9ceeb36d554e8abe1d-9f9c4e8d4e0c4aa53cb0",
+              "file": "02-search-import-leads.spec.ts",
+              "line": 102,
+              "column": 3
+            },
+            {
+              "title": "CT022 consulta CNPJ na fonte real autorizada (BrasilAPI) e mostra origem",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1868,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:04.557Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bf9ceeb36d554e8abe1d-ddf3d8cb6a4ce35baeb3",
+              "file": "02-search-import-leads.spec.ts",
+              "line": 116,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Leads (CT031–CT039)",
+          "file": "02-search-import-leads.spec.ts",
+          "line": 130,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CT031 cadastro manual pela interface valida entradas e calcula score",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2105,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:06.429Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bf9ceeb36d554e8abe1d-010a4458dd36627fb3db",
+              "file": "02-search-import-leads.spec.ts",
+              "line": 133,
+              "column": 3
+            },
+            {
+              "title": "CT032/CT037 editar dados atualiza o lead e registra histórico de score",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1994,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:08.539Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bf9ceeb36d554e8abe1d-868d18098483f67c6e5a",
+              "file": "02-search-import-leads.spec.ts",
+              "line": 148,
+              "column": 3
+            },
+            {
+              "title": "CT034/CT035/CT036 listas e distribuição para vendedor",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2647,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:10.539Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bf9ceeb36d554e8abe1d-f3f55c45616bf211ab1c",
+              "file": "02-search-import-leads.spec.ts",
+              "line": 161,
+              "column": 3
+            },
+            {
+              "title": "CT038/CT039 bloquear contato e impedir reimportação do mesmo contato",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4061,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:13.191Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bf9ceeb36d554e8abe1d-a3f928a6ac997882dc2a",
+              "file": "02-search-import-leads.spec.ts",
+              "line": 187,
+              "column": 3
+            },
+            {
+              "title": "CT033 exclusão exige permissão (vendedor SDR não exclui; administrador sim)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1782,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:17.257Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bf9ceeb36d554e8abe1d-25a3eedc2227929a356f",
+              "file": "02-search-import-leads.spec.ts",
+              "line": 206,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "03-sales-flow.spec.ts",
+      "file": "03-sales-flow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Funil (CT064–CT071)",
+          "file": "03-sales-flow.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CT064 criar oportunidade pela ficha do lead e vê-la no funil",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1739,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:19.078Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-04ecab6cce1bab9f06c1",
+              "file": "03-sales-flow.spec.ts",
+              "line": 14,
+              "column": 3
+            },
+            {
+              "title": "CT065/CT071 mover cartão pelo seletor persiste após recarregar",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1710,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:20.823Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-a41feceb34ba7fa85daa",
+              "file": "03-sales-flow.spec.ts",
+              "line": 24,
+              "column": 3
+            },
+            {
+              "title": "CT065 arrastar e soltar o cartão entre etapas",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1594,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:22.538Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-62548f8949f00bdfca71",
+              "file": "03-sales-flow.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "CT067/CT068 proposta não é venda: venda exige valor contratado e passa por proposta",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 898,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:24.138Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-0c9cf10e852e156cc715",
+              "file": "03-sales-flow.spec.ts",
+              "line": 41,
+              "column": 3
+            },
+            {
+              "title": "CT069 perda exige motivo e é registrada na interface",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1496,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:25.039Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-e37deacccf3ecc1c5bbd",
+              "file": "03-sales-flow.spec.ts",
+              "line": 60,
+              "column": 3
+            },
+            {
+              "title": "CT066/CT070 atualização concorrente: segunda alteração com versão antiga é recusada (409)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 900,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:26.539Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-a1ba3697b76b4b118617",
+              "file": "03-sales-flow.spec.ts",
+              "line": 71,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Agenda (CT072–CT080)",
+          "file": "03-sales-flow.spec.ts",
+          "line": 86,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CT072/CT078 criar reunião pela interface e impedir horário duplicado",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1844,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:27.444Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-1428f3deab9aeebf3190",
+              "file": "03-sales-flow.spec.ts",
+              "line": 89,
+              "column": 3
+            },
+            {
+              "title": "CT079 fuso horário: 14:00 em São Paulo vira 17:00 UTC",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 614,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:29.293Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-67b230535be9eadf8d9a",
+              "file": "03-sales-flow.spec.ts",
+              "line": 114,
+              "column": 3
+            },
+            {
+              "title": "CT073/CT074/CT076 reagendar, cancelar e registrar comparecimento só depois do início",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 806,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:29.911Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-f16ce96bf227bb25a7ad",
+              "file": "03-sales-flow.spec.ts",
+              "line": 120,
+              "column": 3
+            },
+            {
+              "title": "CT080 calendário externo aparece como pendente de homologação, sem falsa confirmação",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1217,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:30.724Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-b6b8d71b81d4b29d74a6",
+              "file": "03-sales-flow.spec.ts",
+              "line": 133,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Campanhas (CT056–CT063)",
+          "file": "03-sales-flow.spec.ts",
+          "line": 140,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CT056/CT057/CT060/CT061 criar rascunho, ativar, pausar e finalizar pela interface",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2280,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:31.945Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-b9ef7e77209ff56b6450",
+              "file": "03-sales-flow.spec.ts",
+              "line": 143,
+              "column": 3
+            },
+            {
+              "title": "CT062 contato suprimido nunca entra na campanha e o envio real não existe",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1522,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:34.229Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-b0c106e38052138bb29b",
+              "file": "03-sales-flow.spec.ts",
+              "line": 165,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Relatórios (CT081–CT087)",
+          "file": "03-sales-flow.spec.ts",
+          "line": 181,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CT081/CT087 relatório executivo reconcilia com a visão geral",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1479,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:35.755Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-d6cb5a6c11676391866b",
+              "file": "03-sales-flow.spec.ts",
+              "line": 184,
+              "column": 3
+            },
+            {
+              "title": "CT084/CT085/CT086 exportações PDF, XLSX e CSV baixam arquivos válidos",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2721,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:37.238Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-f91cec0c39189f8a5c1d",
+              "file": "03-sales-flow.spec.ts",
+              "line": 193,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "IA e score (CT040–CT055)",
+          "file": "03-sales-flow.spec.ts",
+          "line": 207,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CT044 provedor de IA indisponível: erro explícito, nada inventado e nada salvo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Provedor de IA disponível neste ambiente: cenário de indisponibilidade coberto pelos testes de API.",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\03-sales-flow.spec.ts",
+                        "line": 213,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 758,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:39.962Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Provedor de IA disponível neste ambiente: cenário de indisponibilidade coberto pelos testes de API.",
+                          "location": {
+                            "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\03-sales-flow.spec.ts",
+                            "line": 213,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-d32e2ab6da8d2bd33fed",
+              "file": "03-sales-flow.spec.ts",
+              "line": 210,
+              "column": 3
+            },
+            {
+              "title": "CT043 dados insuficientes não chamam a IA",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 906,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:40.724Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-47bc18d7757df9005e8a",
+              "file": "03-sales-flow.spec.ts",
+              "line": 220,
+              "column": 3
+            },
+            {
+              "title": "CT054/CT055 alterar pesos na configuração recalcula e mantém histórico",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1590,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:41.633Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "587ef5d5ca508aee7880-be760932032e48568f57",
+              "file": "03-sales-flow.spec.ts",
+              "line": 229,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "04-security-resilience-journeys.spec.ts",
       "file": "04-security-resilience-journeys.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [],
       "suites": [
+        {
+          "title": "Segurança e isolamento (CT088–CT094)",
+          "file": "04-security-resilience-journeys.spec.ts",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CT088/CT090/CT091 Empresa A não enxerga, edita, exporta nem apaga dados da Empresa B",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2393,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:43.256Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5535330564121f5eed0-1504bcba380d6ced4cff",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 21,
+              "column": 3
+            },
+            {
+              "title": "CT089 permissões por perfil: menus e ações escondidos e bloqueados no backend",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5273,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:45.654Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5535330564121f5eed0-10c2dfe0e966a0f1920b",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 56,
+              "column": 3
+            },
+            {
+              "title": "CT092 logs e auditoria não guardam senhas, tokens nem documentos em claro",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1002,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:50.944Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5535330564121f5eed0-7272f5046a2b9081f0bf",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 87,
+              "column": 3
+            },
+            {
+              "title": "CT093/CT094 credencial inválida é genérica e há bloqueio por tentativas e limite de requisições",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2160,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:08:51.951Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5535330564121f5eed0-d44a60ed5634a13ed985",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 100,
+              "column": 3
+            }
+          ]
+        },
         {
           "title": "Interface (CT095–CT106)",
           "file": "04-security-resilience-journeys.spec.ts",
@@ -147,12 +1657,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4690,
+                      "duration": 4557,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-18T14:41:15.281Z",
+                      "startTime": "2026-12-18T15:08:54.118Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -181,12 +1691,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1368,
+                      "duration": 1381,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-18T14:41:20.539Z",
+                      "startTime": "2026-12-18T15:08:58.680Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -215,12 +1725,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5910,
+                      "duration": 5905,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-18T14:41:21.912Z",
+                      "startTime": "2026-12-18T15:09:00.066Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -249,12 +1759,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 12616,
+                      "duration": 12723,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-18T14:41:27.828Z",
+                      "startTime": "2026-12-18T15:09:05.975Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -283,12 +1793,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4385,
+                      "duration": 4356,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-18T14:41:40.449Z",
+                      "startTime": "2026-12-18T15:09:18.703Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -302,16 +1812,1057 @@
               "column": 3
             }
           ]
+        },
+        {
+          "title": "Resiliência (CT107–CT115)",
+          "file": "04-security-resilience-journeys.spec.ts",
+          "line": 196,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CT107/CT109 reinício do backend preserva dados e sessão",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\04-security-resilience-journeys.spec.ts",
+                        "line": 196,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7950,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:09:23.062Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\04-security-resilience-journeys.spec.ts",
+                            "line": 196,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5535330564121f5eed0-7acc67811e58c18f5ed5",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 199,
+              "column": 3
+            },
+            {
+              "title": "CT108 reinício do frontend: a interface volta e o usuário continua autenticado",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\04-security-resilience-journeys.spec.ts",
+                        "line": 196,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4508,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:09:31.018Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\04-security-resilience-journeys.spec.ts",
+                            "line": 196,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5535330564121f5eed0-0adafba080f2784f8eca",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 209,
+              "column": 3
+            },
+            {
+              "title": "CT110 falha de integração externa: erro explícito e nada salvo como sucesso",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\04-security-resilience-journeys.spec.ts",
+                        "line": 196,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 740,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:09:35.531Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\04-security-resilience-journeys.spec.ts",
+                            "line": 196,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5535330564121f5eed0-36e4ba26315513a09132",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 216,
+              "column": 3
+            },
+            {
+              "title": "CT111/CT112 retomada de processamento e operação duplicada (idempotência)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\04-security-resilience-journeys.spec.ts",
+                        "line": 196,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1839,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:09:36.280Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\04-security-resilience-journeys.spec.ts",
+                            "line": 196,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5535330564121f5eed0-7cac2b59a32a2a97c5fa",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 223,
+              "column": 3
+            },
+            {
+              "title": "CT113/CT114 backup e restauração isolada: contagens idênticas e o banco ativo não é tocado",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\04-security-resilience-journeys.spec.ts",
+                        "line": 196,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6118,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:09:38.122Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\04-security-resilience-journeys.spec.ts",
+                            "line": 196,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5535330564121f5eed0-dd3ebfe4622556cf0a2b",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 235,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Jornadas comerciais (CT116–CT120)",
+          "file": "04-security-resilience-journeys.spec.ts",
+          "line": 252,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CT116/CT117/CT118/CT120 Jornada 1 — Walletz Corp: do cadastro à venda e ao relatório",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5494,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:09:44.243Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5535330564121f5eed0-afeb7d7b273711955ca6",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 253,
+              "column": 3
+            },
+            {
+              "title": "CT119 Jornada 2 — Agência: empresa contratante isolada e relatório agregado por cliente",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4033,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:09:49.741Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5535330564121f5eed0-021ace80cd637d571c98",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 311,
+              "column": 3
+            },
+            {
+              "title": "CT120 Jornada 3 — Falha e recuperação: IA indisponível não trava a operação; backend reinicia sem perder o trabalho",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8090,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:09:53.779Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5535330564121f5eed0-572dcea3679ebcd5e313",
+              "file": "04-security-resilience-journeys.spec.ts",
+              "line": 336,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "05-visual-audit.spec.ts",
+      "file": "05-visual-audit.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Visual 360x800 — telas principais",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8827,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T15:10:01.908Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8cd8bf39c222b0baef08-2100eac94a2837215d2b",
+          "file": "05-visual-audit.spec.ts",
+          "line": 87,
+          "column": 3
+        },
+        {
+          "title": "Visual 390x844 — telas principais",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8825,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T15:10:14.293Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8cd8bf39c222b0baef08-725048bd728778f8a0f1",
+          "file": "05-visual-audit.spec.ts",
+          "line": 87,
+          "column": 3
+        },
+        {
+          "title": "Visual 430x932 — telas principais",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8709,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T15:10:23.122Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8cd8bf39c222b0baef08-91c9ba948ee9af5a67bd",
+          "file": "05-visual-audit.spec.ts",
+          "line": 87,
+          "column": 3
+        },
+        {
+          "title": "Visual 768x1024 — telas principais",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8950,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T15:10:31.835Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8cd8bf39c222b0baef08-4860c278c08374758653",
+          "file": "05-visual-audit.spec.ts",
+          "line": 87,
+          "column": 3
+        },
+        {
+          "title": "Visual 1366x768 — telas principais",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9407,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T15:10:40.791Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8cd8bf39c222b0baef08-96b347b1885b341b9d05",
+          "file": "05-visual-audit.spec.ts",
+          "line": 87,
+          "column": 3
+        },
+        {
+          "title": "Visual 1440x900 — telas principais",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9749,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T15:10:50.202Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8cd8bf39c222b0baef08-d41b836651419c6f84af",
+          "file": "05-visual-audit.spec.ts",
+          "line": 87,
+          "column": 3
+        },
+        {
+          "title": "Visual 1920x1080 — telas principais",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10112,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T15:10:59.957Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8cd8bf39c222b0baef08-497168175df0293e6d3f",
+          "file": "05-visual-audit.spec.ts",
+          "line": 87,
+          "column": 3
+        },
+        {
+          "title": "Visual 390x844 — demais módulos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12680,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T15:11:10.073Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8cd8bf39c222b0baef08-0439993cac10f03d245f",
+          "file": "05-visual-audit.spec.ts",
+          "line": 100,
+          "column": 3
+        },
+        {
+          "title": "Visual 1440x900 — demais módulos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14044,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T15:11:22.757Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\emman\\Desktop\\walletz-leads-ai\\e2e\\05-visual-audit.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8cd8bf39c222b0baef08-573c9f085d95c360fbc7",
+          "file": "05-visual-audit.spec.ts",
+          "line": 100,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "06-modules-complementares.spec.ts",
+      "file": "06-modules-complementares.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Módulos complementares",
+          "file": "06-modules-complementares.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Radar de concorrentes: cadastro pela interface, remoção, análise sem site e proteção contra SSRF",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1622,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:11:36.821Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0d4828552e83eb2fea5a-0ffc15a170bcea105d4d",
+              "file": "06-modules-complementares.spec.ts",
+              "line": 8,
+              "column": 3
+            },
+            {
+              "title": "Atividades: criar tarefa pelo modal e ver na lista; atividade de contato atualiza o score do lead",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1839,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:11:38.447Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0d4828552e83eb2fea5a-544c18afd1839f3dc10b",
+              "file": "06-modules-complementares.spec.ts",
+              "line": 31,
+              "column": 3
+            },
+            {
+              "title": "Oportunidades: listagem mostra valor potencial e receita contratada separados",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1594,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:11:40.292Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0d4828552e83eb2fea5a-6fc73fc61c219d3328c3",
+              "file": "06-modules-complementares.spec.ts",
+              "line": 47,
+              "column": 3
+            },
+            {
+              "title": "Pesquisa com IA: pedido interpretado em filtros validados; sem IA, erro claro e a pesquisa manual continua",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2860,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:11:41.889Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0d4828552e83eb2fea5a-9a702be83de2a1fa0e9c",
+              "file": "06-modules-complementares.spec.ts",
+              "line": 57,
+              "column": 3
+            },
+            {
+              "title": "Administração: usuário comum não acessa; o menu não aparece",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1140,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T15:11:44.753Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0d4828552e83eb2fea5a-9e48c593dc08e2ee4c11",
+              "file": "06-modules-complementares.spec.ts",
+              "line": 75,
+              "column": 3
+            }
+          ]
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-18T14:41:14.360Z",
-    "duration": 30896.316000000003,
-    "expected": 5,
-    "skipped": 0,
+    "startTime": "2026-12-18T15:07:13.629Z",
+    "duration": 272804.747,
+    "expected": 67,
+    "skipped": 1,
     "unexpected": 0,
     "flaky": 0
   }

@@ -6,6 +6,8 @@ let h: Harness;
 beforeAll(async () => { h = await boot(); await resetDb(h.prisma); });
 afterAll(async () => { await h.close(); });
 
+import { jwtSecret } from '../src/common/auth';
+
 describe('Autenticação', () => {
   it('CT001 cadastra empresa e já autentica o administrador', async () => {
     const s = await signup(h, 'Oficina Modelo Ltda');
@@ -137,5 +139,24 @@ describe('Limite de requisições (CT094)', () => {
       const other = await h.agent().post(api('/auth/login')).set('X-Forwarded-For', '10.8.8.8').send({ email: 'rl@teste.dev', password: 'x-x-x-x-x-1' });
       expect(other.status).toBe(401);
     } finally { process.env.AUTH_RATE_LIMIT = '100000'; }
+  });
+});
+
+
+describe('Segredo de sessão em produção', () => {
+  it('recusa iniciar em produção sem JWT_SECRET forte', () => {
+    const old = { n: process.env.NODE_ENV, j: process.env.JWT_SECRET };
+    try {
+      process.env.NODE_ENV = 'production';
+      delete process.env.JWT_SECRET;
+      expect(() => jwtSecret()).toThrow(/JWT_SECRET/);
+      process.env.JWT_SECRET = 'curto';
+      expect(() => jwtSecret()).toThrow(/JWT_SECRET/);
+      process.env.JWT_SECRET = 'x'.repeat(40);
+      expect(jwtSecret()).toHaveLength(40);
+    } finally {
+      process.env.NODE_ENV = old.n;
+      if (old.j === undefined) delete process.env.JWT_SECRET; else process.env.JWT_SECRET = old.j;
+    }
   });
 });

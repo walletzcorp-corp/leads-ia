@@ -81,7 +81,8 @@ function resolveRange(d: { startsAt?: string; endsAt?: string; localStart?: stri
 
 function isSlotConflict(e: any) {
   const msg = String(e?.message ?? '');
-  return e?.code === '23P01' || msg.includes('no_overlap') || msg.includes('23P01') || e?.meta?.code === '23P01';
+  // 23P01 = violação da restrição de exclusão; 40P01/P2034 = deadlock entre reservas simultâneas (a perdedora é abortada pelo banco)
+  return e?.code === '23P01' || e?.code === 'P2034' || msg.includes('no_overlap') || msg.includes('23P01') || msg.includes('40P01') || e?.meta?.code === '23P01' || e?.meta?.code === '40P01';
 }
 
 const campaignSchema = z.object({

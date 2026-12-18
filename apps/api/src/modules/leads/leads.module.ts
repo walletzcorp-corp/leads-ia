@@ -132,12 +132,15 @@ export class LeadsController {
     const comps = await this.prisma.company.findMany({ where: { tenantId: u.tenantId, id: { in: d.companyIds } } });
     const supp = await this.companies.suppressedSet(u.tenantId, comps);
     const created: string[] = []; const existing: string[] = []; const suppressed: string[] = [];
+    const cfg = await this.score.config(u.tenantId);
     for (const c of comps) {
       if (this.companies.isSuppressed(supp, c)) { suppressed.push(c.id); continue; }
       const found = await this.prisma.lead.findUnique({ where: { companyId: c.id } });
       if (found) { existing.push(found.id); continue; }
       const l = await this.prisma.lead.create({ data: { tenantId: u.tenantId, companyId: c.id } });
       created.push(l.id);
+      // pontua logo após criar: nenhum lead fica visível sem score por mais que um instante
+      await this.score.rescore(u.tenantId, l.id, 'Cadastro do lead', { force: true, cfg });
     }
     const all = [...created, ...existing];
     if (d.listId) {
@@ -145,8 +148,6 @@ export class LeadsController {
       if (!list) throw new NotFoundException({ code: 'NOT_FOUND', message: 'Lista não encontrada' });
       await this.prisma.listLead.createMany({ data: all.map((leadId) => ({ listId: list.id, leadId, tenantId: u.tenantId })), skipDuplicates: true });
     }
-    const cfg = await this.score.config(u.tenantId);
-    for (const id of created) await this.score.rescore(u.tenantId, id, 'Cadastro do lead', { force: true, cfg });
     await this.audit.log({ tenantId: u.tenantId, userId: u.id, action: 'lead.from_companies', meta: { created: created.length, existing: existing.length, suppressed: suppressed.length } });
     return { created: created.length, existing: existing.length, suppressed: suppressed.length, leadIds: all };
   }
