@@ -1,0 +1,34 @@
+{
+  "name": "walletz-leads-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Walletz Leads AI — inteligência comercial, descoberta e qualificação de empresas",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "db:start": "node scripts/db.mjs start",
+    "db:stop": "node scripts/db.mjs stop",
+    "db:migrate": "npm run -w @walletz/leads-api db:migrate",
+    "dev:api": "npm run -w @walletz/leads-api dev",
+    "dev:web": "npm run -w @walletz/leads-web dev",
+    "typecheck": "npm run -w @walletz/leads-api typecheck && npm run -w @walletz/leads-web typecheck",
+    "lint": "npm run -w @walletz/leads-api lint && npm run -w @walletz/leads-web lint",
+    "test": "npm run -w @walletz/leads-api test",
+    "test:e2e": "playwright test",
+    "build": "npm run -w @walletz/leads-api build && npm run -w @walletz/leads-web build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "allowScripts": {
+    "prisma@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "@prisma/client@6.19.3": true,
+    "@swc/core@1.16.31": true
+  }
+}

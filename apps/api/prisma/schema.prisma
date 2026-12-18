@@ -1,0 +1,564 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TenantKind {
+  OWN
+  CLIENT
+}
+enum Role {
+  SUPER_ADMIN
+  COMPANY_ADMIN
+  SALES_MANAGER
+  SDR
+  CLOSER
+  ANALYST
+  AGENCY_CLIENT
+}
+enum WebsiteStatus {
+  UNKNOWN
+  FOUND
+  NOT_IDENTIFIED
+}
+enum LeadStatus {
+  NEW
+  IN_ANALYSIS
+  QUALIFIED
+  CONTACTED
+  IN_PROGRESS
+  BLOCKED
+  DISQUALIFIED
+}
+enum ActivityType {
+  NOTE
+  CALL
+  EMAIL
+  WHATSAPP
+  MEETING
+  TASK
+  CONTACT_LOG
+  STAGE_CHANGE
+  SYSTEM
+}
+enum Stage {
+  NEW_LEAD
+  IN_ANALYSIS
+  QUALIFIED
+  CONTACTED
+  IN_PROGRESS
+  MEETING_SCHEDULED
+  MEETING_DONE
+  PROPOSAL_SENT
+  NEGOTIATION
+  WON
+  LOST
+}
+enum MeetingStatus {
+  SCHEDULED
+  CONFIRMED
+  DONE
+  NO_SHOW
+  CANCELED
+}
+enum ApproachKind {
+  FIRST_CONTACT
+  RESUME
+  FOLLOW_UP
+  OBJECTION
+  MEETING_INVITE
+  POLITE_CLOSE
+}
+enum ApproachTone {
+  COMMERCIAL
+  CONSULTIVE
+  EXECUTIVE
+  HUMANIZED
+  DIRECT
+  TECHNICAL
+}
+enum ReviewStatus {
+  DRAFT
+  APPROVED
+  REJECTED
+}
+enum CampaignStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  FINISHED
+}
+enum CampaignLeadStatus {
+  PENDING
+  APPROVED
+  CONTACTED
+  REPLIED
+  POSITIVE
+  SUPPRESSED
+  REMOVED
+}
+enum JobStatus {
+  QUEUED
+  RUNNING
+  DONE
+  FAILED
+  DEAD
+}
+enum ImportStatus {
+  PREVIEW
+  PROCESSING
+  DONE
+  FAILED
+}
+enum UsageKind {
+  COMPANY_QUERY
+  ENRICHMENT
+  AI_ANALYSIS
+  AI_TOKENS
+  EXPORT
+  REPORT
+  PAID_INTEGRATION
+}
+enum SuppressionKind {
+  PHONE
+  EMAIL
+  CNPJ
+  DOMAIN
+}
+
+model Tenant {
+  id            String     @id @default(uuid()) @db.Uuid
+  name          String
+  slug          String     @unique
+  kind          TenantKind @default(CLIENT)
+  agencyId      String?    @db.Uuid
+  segment       String?
+  city          String?
+  state         String?
+  website       String?
+  active        Boolean    @default(true)
+  /// ICP: segmentos/CNAE/regiões/portes alvo — alimenta o Lead Score
+  icp           Json       @default("{}")
+  /// Pesos do score (soma = 100)
+  scoreWeights  Json       @default("{\"segment\":25,\"region\":10,\"size\":10,\"need\":30,\"channel\":10,\"signals\":15}")
+  onboardedAt   DateTime?
+  createdAt     DateTime   @default(now())
+  users         User[]
+  @@index([agencyId])
+}
+
+model User {
+  id            String   @id @default(uuid()) @db.Uuid
+  tenantId      String   @db.Uuid
+  email         String   @unique
+  name          String
+  passwordHash  String
+  role          Role
+  active        Boolean  @default(true)
+  failedLogins  Int      @default(0)
+  lockedUntil   DateTime?
+  sessionEpoch  Int      @default(0)
+  lastLoginAt   DateTime?
+  createdAt     DateTime @default(now())
+  tenant        Tenant   @relation(fields: [tenantId], references: [id])
+  @@index([tenantId])
+}
+
+model PasswordReset {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  tokenHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+}
+
+model Product {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @db.Uuid
+  name        String
+  description String?
+  /// Regras de recomendação: { segments: string[], cnaePrefixes: string[], needs: string[] }
+  rules       Json     @default("{}")
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model Company {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @db.Uuid
+  name           String
+  tradeName      String?
+  cnpj           String?
+  cnae           String?
+  cnaeDescription String?
+  segment        String?
+  country        String        @default("BR")
+  state          String?
+  city           String?
+  neighborhood   String?
+  zip            String?
+  street         String?
+  lat            Float?
+  lng            Float?
+  size           String?
+  employees      Int?
+  openedAt       DateTime?
+  registrationStatus String?
+  capital        Float?
+  website        String?
+  websiteStatus  WebsiteStatus @default(UNKNOWN)
+  social         Json          @default("{}")
+  phone          String?
+  email          String?
+  /// Sinais observados (ex.: recém-aberta). Cada item: {key, label, observedAt, source}
+  signals        Json          @default("[]")
+  source         String
+  sourceRef      String?
+  sourceUrl      String?
+  sourceLicense  String?
+  fetchedAt      DateTime      @default(now())
+  dedupeKey      String
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  lead           Lead?
+  @@unique([tenantId, dedupeKey])
+  @@index([tenantId, state, city])
+  @@index([tenantId, cnae])
+  @@index([tenantId, name])
+  @@index([tenantId, cnpj])
+}
+
+model Lead {
+  id           String     @id @default(uuid()) @db.Uuid
+  tenantId     String     @db.Uuid
+  companyId    String     @unique @db.Uuid
+  status       LeadStatus @default(NEW)
+  ownerId      String?    @db.Uuid
+  score        Int?
+  scoreBreakdown Json?
+  scoredAt     DateTime?
+  blocked      Boolean    @default(false)
+  blockedReason String?
+  confirmedNeeds String[] @default([])
+  nextAction   String?
+  nextActionAt DateTime?
+  lastContactAt DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  company      Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  contacts     Contact[]
+  @@index([tenantId, status])
+  @@index([tenantId, ownerId])
+  @@index([tenantId, score])
+}
+
+model Contact {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @db.Uuid
+  leadId      String   @db.Uuid
+  name        String
+  role        String?
+  phone       String?
+  email       String?
+  isDecisionMaker Boolean @default(false)
+  source      String
+  sourceUrl   String?
+  createdAt   DateTime @default(now())
+  lead        Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  @@index([tenantId, leadId])
+}
+
+model Suppression {
+  id        String          @id @default(uuid()) @db.Uuid
+  tenantId  String          @db.Uuid
+  kind      SuppressionKind
+  value     String
+  reason    String?
+  createdAt DateTime        @default(now())
+  @@unique([tenantId, kind, value])
+}
+
+model List {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @db.Uuid
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  items       ListLead[]
+  @@unique([tenantId, name])
+}
+
+model ListLead {
+  listId    String   @db.Uuid
+  leadId    String   @db.Uuid
+  tenantId  String   @db.Uuid
+  addedAt   DateTime @default(now())
+  list      List     @relation(fields: [listId], references: [id], onDelete: Cascade)
+  @@id([listId, leadId])
+  @@index([tenantId, leadId])
+}
+
+model SavedSearch {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @db.Uuid
+  userId      String   @db.Uuid
+  name        String
+  filters     Json
+  naturalQuery String?
+  lastRunAt   DateTime?
+  lastCount   Int?
+  createdAt   DateTime @default(now())
+  @@index([tenantId])
+}
+
+model ImportBatch {
+  id          String       @id @default(uuid()) @db.Uuid
+  tenantId    String       @db.Uuid
+  userId      String       @db.Uuid
+  filename    String
+  fileHash    String
+  format      String
+  status      ImportStatus @default(PREVIEW)
+  mapping     Json         @default("{}")
+  rows        Json         @default("[]")
+  totalRows   Int          @default(0)
+  created     Int          @default(0)
+  duplicates  Int          @default(0)
+  invalid     Int          @default(0)
+  blocked     Int          @default(0)
+  errors      Json         @default("[]")
+  createdAt   DateTime     @default(now())
+  finishedAt  DateTime?
+  @@index([tenantId, createdAt])
+}
+
+model Competitor {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @db.Uuid
+  name        String
+  website     String?
+  instagram   String?
+  linkedin    String?
+  facebook    String?
+  segment     String?
+  location    String?
+  analysis    Json?
+  analyzedAt  DateTime?
+  createdAt   DateTime @default(now())
+  @@index([tenantId])
+}
+
+model ScoreHistory {
+  id        String   @id @default(uuid()) @db.Uuid
+  tenantId  String   @db.Uuid
+  leadId    String   @db.Uuid
+  score     Int
+  band      String
+  breakdown Json
+  weights   Json
+  reason    String?
+  createdAt DateTime @default(now())
+  @@index([tenantId, leadId, createdAt])
+}
+
+model Analysis {
+  id         String   @id @default(uuid()) @db.Uuid
+  tenantId   String   @db.Uuid
+  leadId     String   @db.Uuid
+  engine     String
+  model      String?
+  content    Json
+  createdAt  DateTime @default(now())
+  @@index([tenantId, leadId, createdAt])
+}
+
+model Approach {
+  id          String       @id @default(uuid()) @db.Uuid
+  tenantId    String       @db.Uuid
+  leadId      String       @db.Uuid
+  campaignId  String?      @db.Uuid
+  productId   String?      @db.Uuid
+  kind        ApproachKind
+  tone        ApproachTone
+  content     String
+  engine      String
+  status      ReviewStatus @default(DRAFT)
+  reviewedById String?     @db.Uuid
+  reviewedAt  DateTime?
+  createdAt   DateTime     @default(now())
+  @@index([tenantId, leadId])
+}
+
+model Campaign {
+  id          String         @id @default(uuid()) @db.Uuid
+  tenantId    String         @db.Uuid
+  name        String
+  objective   String?
+  productId   String?        @db.Uuid
+  audience    String?
+  listId      String?        @db.Uuid
+  channel     String         @default("MANUAL")
+  ownerId     String?        @db.Uuid
+  budgetCents Int            @default(0)
+  spentCents  Int            @default(0)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  status      CampaignStatus @default(DRAFT)
+  createdAt   DateTime       @default(now())
+  leads       CampaignLead[]
+  @@index([tenantId, status])
+}
+
+model CampaignLead {
+  campaignId String             @db.Uuid
+  leadId     String             @db.Uuid
+  tenantId   String             @db.Uuid
+  status     CampaignLeadStatus @default(PENDING)
+  note       String?
+  updatedAt  DateTime           @default(now()) @updatedAt
+  campaign   Campaign           @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  @@id([campaignId, leadId])
+  @@index([tenantId, leadId])
+}
+
+model Activity {
+  id        String       @id @default(uuid()) @db.Uuid
+  tenantId  String       @db.Uuid
+  leadId    String?      @db.Uuid
+  opportunityId String?  @db.Uuid
+  userId    String?      @db.Uuid
+  type      ActivityType
+  content   String
+  dueAt     DateTime?
+  doneAt    DateTime?
+  outcome   String?
+  createdAt DateTime     @default(now())
+  @@index([tenantId, leadId, createdAt])
+  @@index([tenantId, dueAt])
+}
+
+model Opportunity {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @db.Uuid
+  leadId      String   @db.Uuid
+  productId   String?  @db.Uuid
+  ownerId     String?  @db.Uuid
+  title       String
+  stage       Stage    @default(NEW_LEAD)
+  valueCents  Int      @default(0)
+  contractedCents Int  @default(0)
+  version     Int      @default(1)
+  lostReason  String?
+  expectedCloseAt DateTime?
+  nextStepAt  DateTime?
+  closedAt    DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  history     OpportunityHistory[]
+  @@index([tenantId, stage])
+  @@index([tenantId, leadId])
+}
+
+model OpportunityHistory {
+  id            String   @id @default(uuid()) @db.Uuid
+  tenantId      String   @db.Uuid
+  opportunityId String   @db.Uuid
+  fromStage     Stage?
+  toStage       Stage
+  userId        String?  @db.Uuid
+  note          String?
+  createdAt     DateTime @default(now())
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  @@index([tenantId, opportunityId])
+}
+
+model Meeting {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @db.Uuid
+  leadId        String?       @db.Uuid
+  opportunityId String?       @db.Uuid
+  ownerId       String        @db.Uuid
+  title         String
+  startsAt      DateTime      @db.Timestamptz(6)
+  endsAt        DateTime      @db.Timestamptz(6)
+  timezone      String        @default("America/Sao_Paulo")
+  resource      String        @default("")
+  status        MeetingStatus @default(SCHEDULED)
+  participants  Json          @default("[]")
+  notes         String?
+  externalProvider String?
+  externalStatus   String?
+  createdAt     DateTime      @default(now())
+  @@index([tenantId, startsAt])
+  @@index([tenantId, leadId])
+}
+
+model UsageEvent {
+  id          String    @id @default(uuid()) @db.Uuid
+  tenantId    String    @db.Uuid
+  kind        UsageKind
+  units       Int       @default(1)
+  costMicros  Int       @default(0)
+  meta        Json      @default("{}")
+  createdAt   DateTime  @default(now())
+  @@index([tenantId, kind, createdAt])
+}
+
+model UsageLimit {
+  tenantId     String    @db.Uuid
+  kind         UsageKind
+  monthlyLimit Int
+  allowOverage Boolean   @default(false)
+  @@id([tenantId, kind])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  tenantId  String?  @db.Uuid
+  userId    String?  @db.Uuid
+  action    String
+  entity    String?
+  entityId  String?
+  meta      Json     @default("{}")
+  ip        String?
+  createdAt DateTime @default(now())
+  @@index([tenantId, createdAt])
+}
+
+model Job {
+  id             String    @id @default(uuid()) @db.Uuid
+  tenantId       String    @db.Uuid
+  type           String
+  payload        Json
+  status         JobStatus @default(QUEUED)
+  attempts       Int       @default(0)
+  maxAttempts    Int       @default(3)
+  idempotencyKey String?
+  runAt          DateTime  @default(now())
+  lockedAt       DateTime?
+  lastError      String?
+  result         Json?
+  createdAt      DateTime  @default(now())
+  finishedAt     DateTime?
+  @@unique([tenantId, idempotencyKey])
+  @@index([status, runAt])
+}
+
+model ExportLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  tenantId  String   @db.Uuid
+  userId    String   @db.Uuid
+  kind      String
+  format    String
+  rowCount  Int
+  filters   Json     @default("{}")
+  createdAt DateTime @default(now())
+  @@index([tenantId, createdAt])
+}
